@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details – QA Store</title>
+  <meta name="description" content="QA Store product details page for automation practice." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .product-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .product-image {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .product-info h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+    }
+    .product-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .product-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1rem 0;
+    }
+    .product-description {
+      color: var(--text);
+      line-height: 1.7;
+      margin: 1rem 0;
+    }
+    @media (max-width: 768px) {
+      .product-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+     <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Store<small>Trust & Integrity</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Products</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="product-detail">
+      <div class="product-image">📦</div>
+      <div class="product-info">
+        <div class="product-meta">
+          <span id="product-category" style="color:var(--primary);font-weight:600">Category</span>
+        </div>
+        <h1 id="product-name">Product Name</h1>
+        <div class="product-price" id="product-price">$0.00</div>
+        <p class="product-description" id="product-description">
+          Product description will appear here.
+        </p>
+        <div class="button-row" style="margin-top:1.5rem">
+          <button type="button" class="btn btn-primary" id="add-to-cart-btn" style="padding:0.85rem 1.5rem;font-size:1rem">Add to Cart</button>
+          <a href="index.html" class="btn btn-secondary" style="padding:0.85rem 1.5rem;font-size:1rem">Back to Products</a>
+        </div>
+        <div id="product-message" class="message-box" style="margin-top:1rem">
+          Product actions will update this message.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        © 2026 QA Store – Demo E-commerce Site for Automation Practice
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      // Sample product data
+      var products = {
+        p1: { name: 'Wireless Headphones', category: 'Electronics', price: 79.99, description: 'Noise-cancelling, 30-hour battery, and comfortable fit for long listening sessions.' },
+        p2: { name: 'Classic Sneakers', category: 'Fashion', price: 59.99, description: 'Versatile everyday sneakers with cushioned sole and breathable upper.' },
+        p3: { name: 'Smart Desk Lamp', category: 'Home', price: 44.99, description: 'Adjustable brightness, USB charging port, and modern minimalist design.' },
+        p4: { name: 'Bluetooth Speaker', category: 'Electronics', price: 39.99, description: 'Portable speaker with rich bass, 12-hour battery, and water-resistant build.' },
+        p5: { name: 'Denim Jacket', category: 'Fashion', price: 89.99, description: 'Classic denim jacket with modern fit, perfect for layering in any season.' },
+        p6: { name: 'Coffee Maker', category: 'Home', price: 69.99, description: 'Programmable coffee maker with thermal carafe and auto-shutoff feature.' }
+      };
+
+      // Get product ID from URL or default to p1
+      var urlParams = new URLSearchParams(window.location.search);
+      var productId = urlParams.get('id') || 'p1';
+      var product = products[productId] || products.p1;
+
+      // Update page with product details
+      var nameEl = document.getElementById('product-name');
+      var categoryEl = document.getElementById('product-category');
+      var priceEl = document.getElementById('product-price');
+      var descEl = document.getElementById('product-description');
+      var addToCartBtn = document.getElementById('add-to-cart-btn');
+      var messageEl = document.getElementById('product-message');
+
+      if (nameEl) nameEl.textContent = product.name;
+      if (categoryEl) categoryEl.textContent = product.category;
+      if (priceEl) priceEl.textContent = '$' + product.price.toFixed(2);
+      if (descEl) descEl.textContent = product.description;
+
+      // Add to cart functionality
+      if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', function () {
+          // Load existing cart
+          var cart = [];
+          try {
+            cart = JSON.parse(localStorage.getItem('qa-store-cart') || '[]');
+          } catch (e) {
+            cart = [];
+          }
+
+          // Check if product already in cart
+          var existing = null;
+          for (var i = 0; i < cart.length; i++) {
+            if (cart[i].id === productId) {
+              existing = cart[i];
+              break;
+            }
+          }
+
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({
+              id: productId,
+              name: product.name,
+              price: product.price,
+              qty: 1
+            });
+          }
+
+          // Save cart
+          try {
+            localStorage.setItem('qa-store-cart', JSON.stringify(cart));
+          } catch (e) {
+            // localStorage might fail
+          }
+
+          if (messageEl) {
+            messageEl.textContent = product.name + ' added to cart!';
+            messageEl.className = 'message-box success';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

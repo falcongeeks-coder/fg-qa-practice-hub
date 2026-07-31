@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – QA Store</title>
+  <meta name="description" content="QA Store checkout page for practicing form validation and order summary." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .checkout-form-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .summary-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 1rem;
+    }
+    .summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .summary-box div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary-box span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .summary-box strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+    @media (max-width: 900px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+      .summary-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+     <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Store<small>Trust & Integrity</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Products</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 style="margin:0 0 0.5rem">Checkout</h1>
+    <p style="color:var(--muted);margin:0 0 1.25rem">
+      Complete your order by filling in your details below.
+    </p>
+
+    <div class="checkout-layout">
+      <div class="checkout-form-panel">
+        <h2 style="margin:0 0 0.75rem">Shipping Information</h2>
+        <form class="demo-form" id="checkout-form">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+            <div class="form-field">
+              <label for="checkout-name">Full Name</label>
+              <input id="checkout-name" type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-field">
+              <label for="checkout-email">Email</label>
+              <input id="checkout-email" type="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="checkout-address">Address</label>
+            <input id="checkout-address" type="text" placeholder="123 Main St, City" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+            <div class="form-field">
+              <label for="checkout-zip">ZIP / Postal Code</label>
+              <input id="checkout-zip" type="text" placeholder="12345" required />
+            </div>
+            <div class="form-field">
+              <label for="checkout-country">Country</label>
+              <select id="checkout-country" required>
+                <option value="">Select Country</option>
+                <option value="US">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="IN">India</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+              </select>
+            </div>
+          </div>
+
+          <h2 style="margin:1.5rem 0 0.75rem">Payment Method</h2>
+          <div class="form-field">
+            <label for="payment-method">Select Payment</label>
+            <select id="payment-method" required>
+              <option value="">Choose payment method</option>
+              <option value="card">Credit / Debit Card</option>
+              <option value="paypal">PayPal</option>
+              <option value="bank">Bank Transfer</option>
+              <option value="cod">Cash on Delivery</option>
+            </select>
+          </div>
+
+          <div class="button-row" style="margin-top:1.25rem">
+            <button type="submit" class="btn btn-primary" style="flex:1">Place Order</button>
+            <a href="cart.html" class="btn btn-secondary">Back to Cart</a>
+          </div>
+        </form>
+        <div id="checkout-message" class="message-box" style="margin-top:1rem">
+          Order confirmation will appear here.
+        </div>
+      </div>
+
+      <aside class="summary-panel">
+        <h2 style="margin:0 0 0.75rem">Order Summary</h2>
+        <p style="color:var(--muted);margin:0 0 0.5rem">
+          Review your order before placing it.
+        </p>
+        <div class="summary-box">
+          <div><span>Items</span><strong id="summary-count">0</strong></div>
+          <div><span>Subtotal</span><strong id="summary-subtotal">$0.00</strong></div>
+          <div><span>Discount</span><strong id="summary-discount">$0.00</strong></div>
+          <div><span>Total</span><strong id="summary-total">$0.00</strong></div>
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;margin-bottom:1rem">
+          <h3 style="margin:0 0 0.5rem;font-size:0.95rem">Cart Items</h3>
+          <div id="checkout-cart-items" style="color:var(--muted);font-size:0.9rem">
+            No items in cart.
+          </div>
+        </div>
+
+        <a href="cart.html" class="btn btn-secondary" style="display:block;text-align:center">Edit Cart</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        © 2026 QA Store – Demo E-commerce Site for Automation Practice
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var cart = [];
+      var discountPercent = 0;
+
+      var summaryCount = document.getElementById('summary-count');
+      var summarySubtotal = document.getElementById('summary-subtotal');
+      var summaryDiscount = document.getElementById('summary-discount');
+      var summaryTotal = document.getElementById('summary-total');
+      var checkoutCartItems = document.getElementById('checkout-cart-items');
+      var checkoutMessage = document.getElementById('checkout-message');
+
+      // Load cart from localStorage
+      try {
+        cart = JSON.parse(localStorage.getItem('qa-store-cart') || '[]');
+        discountPercent = Number(localStorage.getItem('qa-store-discount') || 0);
+      } catch (e) {
+        cart = [];
+        discountPercent = 0;
+      }
+
+      function updateSummary() {
+        var count = 0;
+        var subtotal = 0;
+
+        for (var i = 0; i < cart.length; i++) {
+          count += cart[i].qty;
+          subtotal += cart[i].price * cart[i].qty;
+        }
+
+        var discountAmt = (discountPercent / 100) * subtotal;
+        var total = subtotal - discountAmt;
+
+        if (summaryCount) summaryCount.textContent = String(count);
+        if (summarySubtotal) summarySubtotal.textContent = '$' + subtotal.toFixed(2);
+        if (summaryDiscount) summaryDiscount.textContent = '$' + discountAmt.toFixed(2);
+        if (summaryTotal) summaryTotal.textContent = '$' + total.toFixed(2);
+
+        // Display cart items list
+        if (checkoutCartItems) {
+          if (cart.length === 0) {
+            checkoutCartItems.innerHTML = '<p>No items in cart.</p>';
+          } else {
+            var html = '';
+            for (var j = 0; j < cart.length; j++) {
+              var item = cart[j];
+              html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">' +
+                '<div><strong>' + item.name + '</strong> <span style="color:var(--muted)">x' + item.qty + '</span></div>' +
+                '<div>$' + (item.price * item.qty).toFixed(2) + '</div>' +
+                '</div>';
+            }
+            html = html.slice(0, html.lastIndexOf('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">'));
+            checkoutCartItems.innerHTML = html;
+          }
+        }
+      }
+
+      // Checkout form
+      var checkoutForm = document.getElementById('checkout-form');
+      if (checkoutForm) {
+        checkoutForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var name = document.getElementById('checkout-name');
+          var email = document.getElementById('checkout-email');
+          var address = document.getElementById('checkout-address');
+          var zip = document.getElementById('checkout-zip');
+          var country = document.getElementById('checkout-country');
+          var payment = document.getElementById('payment-method');
+
+          var nameVal = name ? name.value.trim() : '';
+          var emailVal = email ? email.value.trim() : '';
+          var addressVal = address ? address.value.trim() : '';
+          var zipVal = zip ? zip.value.trim() : '';
+          var countryVal = country ? country.value : '';
+          var paymentVal = payment ? payment.value : '';
+
+          if (cart.length === 0) {
+            if (checkoutMessage) {
+              checkoutMessage.textContent = 'Your cart is empty.';
+              checkoutMessage.className = 'message-box error';
+            }
+            return;
+          }
+
+          if (!nameVal || !emailVal || !addressVal || !zipVal || !countryVal || !paymentVal) {
+            if (checkoutMessage) {
+              checkoutMessage.textContent = 'Please fill all fields.';
+              checkoutMessage.className = 'message-box error';
+            }
+            return;
+          }
+
+          if (checkoutMessage) {
+            checkoutMessage.textContent = 'Order placed successfully! Confirmation email sent to ' + emailVal + '.';
+            checkoutMessage.className = 'message-box success';
+          }
+
+          // Clear cart
+          cart = [];
+          discountPercent = 0;
+          try {
+            localStorage.setItem('qa-store-cart', JSON.stringify(cart));
+            localStorage.setItem('qa-store-discount', String(discountPercent));
+          } catch (e) {
+            // localStorage might fail
+          }
+
+          updateSummary();
+          checkoutForm.reset();
+        });
+      }
+
+      // Initial update
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

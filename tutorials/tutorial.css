@@ -1,0 +1,84 @@
+.tutorial-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .tutorial-content {
+      min-width: 0;
+    }
+    .main-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .main-panel h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.4rem;
+    }
+    .main-panel p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 1rem;
+    }
+    .cart-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      align-self: start;
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .sidebar-links a {
+      display: block;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .sidebar-links a:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .sidebar-note {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+    .sidebar-note h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+    }
+    .sidebar-note ol {
+      margin: 0;
+      padding: 0 0 0 1.2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 900px) {
+      .tutorial-layout {
+        grid-template-columns: 1fr;
+      }
+      .cart-panel {
+        position: static;
+        margin-top: 1rem;
+      }
+    }

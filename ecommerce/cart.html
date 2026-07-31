@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Store – Your Cart</title>
+  <meta name="description" content="QA Store cart page for practicing cart operations, coupon, and summary assertions." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.35rem;
+    }
+    .price-tag {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .product-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .product-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    .button-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .ecom-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .cart-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 1rem;
+    }
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .cart-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-item-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .cart-item-price {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.25rem;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.35rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .qty-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .qty-value {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .cart-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .cart-item-subtotal {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .remove-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .summary-box div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary-box span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .summary-box strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .coupon-codes {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .coupon-codes h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .coupon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .coupon-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .coupon-code {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    @media (max-width: 900px) {
+      .ecom-layout {
+        grid-template-columns: 1fr;
+      }
+      .cart-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+     <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Store<small>Trust & Integrity</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Products</a>
+        <a href="cart.html" class="active" aria-current="page">Cart</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 style="margin:0 0 0.5rem">Your Cart</h1>
+    <p style="color:var(--muted);margin:0 0 1.25rem">
+      Review items, change quantities, apply coupon, and proceed to checkout.
+    </p>
+
+    <div class="ecom-layout">
+      <main class="main-panel" style="background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;box-shadow:var(--shadow)">
+        <h2 style="margin:0 0 0.75rem">Cart Items</h2>
+        <p style="color:var(--muted);margin:0 0 0.75rem">
+          Update quantities or remove items using the controls below.
+        </p>
+        <div id="cart-items" class="cart-items" style="display:grid;gap:0.75rem">
+          <p style="color:var(--muted)">Your cart is empty.</p>
+        </div>
+        <div id="cart-message" class="message-box" style="margin-top:1rem">
+          Cart actions will update this message.
+        </div>
+      </main>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Order Summary</h2>
+        <p style="color:var(--muted);margin:0 0 0.5rem">Review your order totals.</p>
+        <div class="summary-box">
+          <div><span>Items</span><strong id="summary-count">0</strong></div>
+          <div><span>Subtotal</span><strong id="summary-subtotal">$0.00</strong></div>
+          <div><span>Discount</span><strong id="summary-discount">$0.00</strong></div>
+          <div><span>Total</span><strong id="summary-total">$0.00</strong></div>
+        </div>
+
+        <div class="coupon-codes">
+          <h3>🎁 Available Coupon Codes</h3>
+          <ul class="coupon-list">
+            <li>
+              <div><span class="coupon-code">SAVE10</span></div>
+              <div style="color:var(--muted)">10% off</div>
+            </li>
+            <li>
+              <div><span class="coupon-code">SAVE20</span></div>
+              <div style="color:var(--muted)">20% off</div>
+            </li>
+            <li>
+              <div><span class="coupon-code">WELCOME15</span></div>
+              <div style="color:var(--muted)">15% off</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-field" style="margin-bottom:0.75rem">
+          <label for="coupon-input">Enter Coupon Code</label>
+          <input id="coupon-input" type="text" placeholder="SAVE10" />
+        </div>
+        <div class="button-row" style="margin-bottom:1rem">
+          <button type="button" class="btn btn-secondary" id="apply-coupon" style="width:100%">Apply Coupon</button>
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary" style="display:block;text-align:center">Proceed to Checkout</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        © 2026 QA Store – Demo E-commerce Site for Automation Practice
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/ecommerce.js" defer></script>
+</body>
+</html>

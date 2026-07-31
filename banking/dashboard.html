@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Bank – Dashboard</title>
+  <meta name="description" content="QA Bank dashboard for practicing tables, transfers, alerts, and more." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Bank<small>Trust & Integrity</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Logout</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="#" class="active" data-section="dashboard">📊 Dashboard</a>
+          <a href="#" data-section="transfer">💸 Transfer</a>
+          <a href="#" data-section="statements">📄 Statements</a>
+          <a href="#" data-section="settings">⚙️ Settings</a>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <div id="section-dashboard">
+          <h2 style="margin:0 0 0.25rem">Account Summary</h2>
+          <p style="color:var(--muted);margin:0 0 1.25rem">
+            Welcome back, QA User. Here's your account overview.
+          </p>
+
+          <div class="account-card">
+            <div class="account-item">
+              <div class="account-label">Savings Account</div>
+              <div class="account-balance" id="balance-savings">₹10,000</div>
+              <div class="account-type">Available Balance</div>
+            </div>
+            <div class="account-item">
+              <div class="account-label">Current Account</div>
+              <div class="account-balance" id="balance-current">₹5,000</div>
+              <div class="account-type">Available Balance</div>
+            </div>
+            <div class="account-item">
+              <div class="account-label">Salary Account</div>
+              <div class="account-balance" id="balance-salary">₹8,000</div>
+              <div class="account-type">Available Balance</div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button type="button" class="quick-action-btn" data-action="transfer">
+              <span>💸</span> Transfer Funds
+            </button>
+            <button type="button" class="quick-action-btn" data-action="statements">
+              <span>📄</span> View Statements
+            </button>
+            <button type="button" class="quick-action-btn" data-action="settings">
+              <span>⚙️</span> Settings
+            </button>
+          </div>
+
+          <h3 class="section-title">Recent Transactions</h3>
+          <div class="table-wrap">
+            <table aria-label="Recent transactions">
+              <thead>
+                <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+              </thead>
+              <tbody id="transactions-body">
+                <tr><td>2026-07-08</td><td>Salary Credit</td><td style="color:var(--success);font-weight:700">+₹8,000</td><td><span class="badge" style="background:var(--success);color:#fff">Completed</span></td></tr>
+                <tr><td>2026-07-07</td><td>Online Transfer</td><td style="color:var(--danger);font-weight:700">-₹2,000</td><td><span class="badge" style="background:var(--success);color:#fff">Completed</span></td></tr>
+                <tr><td>2026-07-05</td><td>ATM Withdrawal</td><td style="color:var(--danger);font-weight:700">-₹5,000</td><td><span class="badge" style="background:var(--success);color:#fff">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="section-transfer" style="display:none">
+          <h2 style="margin:0 0 0.25rem">Fund Transfer</h2>
+          <p style="color:var(--muted);margin:0 0 1.25rem">
+            Transfer funds between accounts instantly.
+          </p>
+
+          <form class="demo-form" id="bank-transfer-form" style="max-width:620px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">
+              <div class="form-field">
+                <label for="from-account">From Account</label>
+                <select id="from-account">
+                  <option value="savings">Savings (₹<span id="from-savings">10,000</span>)</option>
+                  <option value="current">Current (₹<span id="from-current">5,000</span>)</option>
+                  <option value="salary">Salary (₹<span id="from-salary">8,000</span>)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="to-account">To Account</label>
+                <select id="to-account">
+                  <option value="mom">Mom Savings (₹1,000)</option>
+                  <option value="dad">Dad Current (₹20,000)</option>
+                  <option value="friend">Friend Savings (₹500)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">
+              <div class="form-field">
+                <label for="transfer-amount">Amount (₹)</label>
+                <input id="transfer-amount" type="number" placeholder="1000" min="1" />
+              </div>
+              <div class="form-field">
+                <label for="transfer-reason">Reason</label>
+                <input id="transfer-reason" type="text" placeholder="Monthly help" />
+              </div>
+            </div>
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary">Transfer Funds</button>
+              <button type="button" class="btn btn-secondary" data-back-to-dashboard>Back to Dashboard</button>
+            </div>
+          </form>
+          <div id="bank-transfer-message" class="message-box" style="margin-top:1rem">
+            Transfer status message will appear here.
+          </div>
+        </div>
+
+        <div id="section-statements" style="display:none">
+          <h2 style="margin:0 0 0.25rem">Account Statements</h2>
+          <p style="color:var(--muted);margin:0 0 1.25rem">
+            View and download your account statements.
+          </p>
+          <div class="table-wrap">
+            <table aria-label="Account statements">
+              <thead>
+                <tr><th>Month</th><th>Account</th><th>Opening Balance</th><th>Closing Balance</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>July 2026</td><td>Savings</td><td>₹8,000</td><td>₹10,000</td><td><button type="button" class="btn btn-secondary" style="padding:0.4rem 0.75rem;font-size:0.85rem">Download</button></td></tr>
+                <tr><td>June 2026</td><td>Savings</td><td>₹5,000</td><td>₹8,000</td><td><button type="button" class="btn btn-secondary" style="padding:0.4rem 0.75rem;font-size:0.85rem">Download</button></td></tr>
+                <tr><td>May 2026</td><td>Savings</td><td>₹3,000</td><td>₹5,000</td><td><button type="button" class="btn btn-secondary" style="padding:0.4rem 0.75rem;font-size:0.85rem">Download</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="button-row" style="margin-top:1rem">
+            <button type="button" class="btn btn-secondary" data-back-to-dashboard>Back to Dashboard</button>
+          </div>
+        </div>
+
+        <div id="section-settings" style="display:none">
+          <h2 style="margin:0 0 0.25rem">Account Settings</h2>
+          <p style="color:var(--muted);margin:0 0 1.25rem">
+            Manage your profile and preferences.
+          </p>
+          <form class="demo-form" id="settings-form" style="max-width:520px">
+            <div class="form-field">
+              <label for="settings-name">Full Name</label>
+              <input id="settings-name" type="text" value="QA User" />
+            </div>
+            <div class="form-field">
+              <label for="settings-email">Email</label>
+              <input id="settings-email" type="email" value="qauser@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="settings-phone">Phone</label>
+              <input id="settings-phone" type="tel" value="+91 9876543210" />
+            </div>
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <button type="button" class="btn btn-secondary" data-back-to-dashboard>Back to Dashboard</button>
+            </div>
+          </form>
+          <div id="settings-message" class="message-box" style="margin-top:1rem">
+            Settings will be saved here.
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/banking.js" defer></script>
+</body>
+</html>

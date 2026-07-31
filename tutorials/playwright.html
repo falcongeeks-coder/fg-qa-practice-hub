@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright with JavaScript – QA Automation Practice Hub</title>
+  <meta name="description" content="Playwright with JavaScript/TypeScript tutorial: setup, locators, auto-wait, assertions, dialogs, frames, and interview topics." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+   <link rel="stylesheet" href="./tutorial.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+              <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">QA Falcon Geeks<small>Playwright Tutorial</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="selenium.html">Selenium</a>
+        <a href="playwright.html" class="active" aria-current="page">Playwright</a>
+        <a href="java.html">Java</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 style="margin:0 0 0.5rem">Playwright Tutorial</h1>
+    <p style="color:var(--muted);margin:0 0 1.5rem">
+      Learn Playwright fundamentals for QA automation.
+    </p>
+
+    <div class="tutorial-layout">
+      <div class="tutorial-content">
+        <!-- Section 1: Introduction to Playwright -->
+
+
+        <section class="main-panel" id="introduction">
+          <h2>Introduction to Playwright</h2>
+          <p>
+            Playwright is a Node.js library for automating web browsers. It provides a high-level API for interacting
+            with web pages and is designed for reliable end-to-end testing.
+          </p>
+          <p>
+            For QA engineers, Playwright is valuable because it offers a simple and powerful way to write automated
+            tests that are fast, reliable, and easy to maintain. Understanding Playwright's capabilities is key to
+            writing effective,
+          </p>
+
+        </section>
+
+
+        <section class="main-panel" id="setup">
+          <h2>Setup and Installation</h2>
+          <p>
+            To get started with Playwright, you need to have Node.js installed. You can install Playwright using npm:
+          </p>
+          <pre><code>npm init playwright@latest</code></pre>
+          <p>
+            This command will set up a new Playwright project with the necessary dependencies.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            / example.spec.js
+            import { test, expect } from '@playwright/test';
+            
+            test('opens page and checks title', async ({ page }) => {
+            await page.goto('https://example.com');
+            await expect(page).toHaveTitle(/Example/);
+            });
+          </pre>
+        </section>
+
+        <section class="main-panel" id="locators">
+          <h2>Locators in Playwright</h2>
+          <p>
+            Locators are used to find elements on a web page. Playwright provides several strategies for locating
+            elements, including:
+          </p>
+          <ul>
+            <li>By role: <code>page.getByRole('button', { name: 'Login' })</code></li>
+            <li>By label: <code>page.getByLabel('Email')</code></li>
+            <li>By placeholder: <code>page.getByPlaceholder('Enter username')</code></li>
+            <li>By text: <code>page.getByText('Welcome back')</code></li>
+            <li>CSS and XPath selectors when needed</li>
+          </ul>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of using different locators
+            const button = page.getByRole('button', { name: 'Login' });
+            const emailInput = page.getByLabel('Email');
+            const usernameInput = page.getByPlaceholder('Enter username');
+            const welcomeText = page.getByText('Welcome back');
+          </pre>
+        </section>
+
+        <section class="main-panel" id="actions">
+          <h2>Actions in Playwright</h2>
+          <p>
+            Playwright allows you to perform various actions on web elements, such as clicking buttons, filling out
+            forms, and navigating pages. It automatically waits for elements to be ready before performing actions,
+            which helps avoid flaky tests.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of performing actions
+            await page.getByRole('button', { name: 'Login' }).click();
+            await page.getByLabel('Email').fill('user@example.com');
+          </pre>
+        </section>
+
+        <section class="main-panel" id="assertions">
+          <h2>Assertions in Playwright</h2>
+          <p>
+            Playwright provides a rich set of assertions to verify the state of web elements and pages. These assertions
+            are integrated with the auto-wait functionality to ensure tests are reliable.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of assertions
+            await expect(page.getByText('Welcome back')).toBeVisible();
+            await expect(page).toHaveURL('https://example.com/dashboard');
+          </pre>
+        </section>
+
+        <section class="main-panel" id="async-await">
+          <h2>Asynchronous JavaScript (Promises and Async/Await)</h2>
+          <p>
+            Playwright's API is asynchronous, meaning that many operations return promises. Using async/await syntax
+            allows you to write cleaner and more readable code when dealing with asynchronous operations.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of async/await
+            const response = await page.request.get('https://api.example.com/data');
+            const data = await response.json();
+          </pre>
+        </section>
+
+        <section class="main-panel" id="es6-features">
+          <h2>Modern ES6+ (Destructuring and Template Literals)</h2>
+          <p>
+            Modern JavaScript features like destructuring and template literals can make your Playwright tests more
+            concise and easier to read. Destructuring allows you to extract values from objects and arrays, while
+            template literals provide a way to create strings with embedded expressions.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of destructuring
+            const { username, password } = userCredentials;
+
+            // Example of template literals
+            const message = `Welcome, ${username}!`;
+          </pre>
+        </section>
+        <section class="main-panel" id="pom-classes">
+          <h2>Classes and Page Object Model (POM)</h2>
+          <p>
+            The Page Object Model is a design pattern that helps organize your test code by creating classes that
+            represent pages or components of your application. This approach promotes reusability and maintainability of
+            your test scripts.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of a Page Object Model class
+            class LoginPage {
+              constructor(page) {
+                this.page = page;
+                this.usernameInput = page.getByLabel('Username');
+                this.passwordInput = page.getByLabel('Password');
+                this.loginButton = page.getByRole('button', { name: 'Login' });
+              }
+
+              async login(username, password) {
+                await this.usernameInput.fill(username);
+                await this.passwordInput.fill(password);
+                await this.loginButton.click();
+              }
+            }
+          </pre>
+        </section>
+
+        <section class="main-panel" id="control-flow">
+          <h2>Control Flow</h2>
+          <p>
+            Understanding control flow in JavaScript is essential for writing effective Playwright tests. This includes
+            using conditional statements, loops, and handling asynchronous operations properly.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of control flow
+            if (await page.getByText('Welcome back').isVisible()) {
+              console.log('User is logged in');
+            } else {
+              console.log('User is not logged in');
+            }
+          </pre>
+        </section>
+
+        <section class="main-panel" id="dom">
+          <h2>DOM Manipulation</h2>
+          <p>
+            The Document Object Model (DOM) represents the structure of a web page. Playwright allows you to interact
+            with the DOM to perform actions like clicking elements, filling forms, and extracting information from the
+            page.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">
+            // Example of DOM manipulation
+            const title = await page.title();
+            console.log(`Page title is: ${title}`);
+          </pre>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Interview Topics</h2>
+          <p>Common Playwright + JS/TS interview questions.</p>
+          <ul class="tutorial-list">
+            <li>How does Playwright's auto-wait work?</li>
+            <li>Best practices for locators and test structure.</li>
+            <li>Page Object Model with Playwright.</li>
+            <li>Handling flaky tests and timeouts.</li>
+            <li>Running tests in headless and headed mode, CI integration.</li>
+          </ul>
+        </section>
+
+
+      </div>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Quick Links</h2>
+        <div class="sidebar-links">
+          <a href="#introduction">Introduction to Playwright</a>
+          <a href="#setup">Setup and Installation</a>
+          <a href="#locators">Locators in Playwright</a>
+          <a href="#actions">Actions in Playwright</a>
+          <a href="#assertions">Assertions in Playwright</a>
+          <a href="#async-await">Asynchronous JavaScript (Promises and Async/Await)</a>
+          <a href="#es6-features">Modern ES6+ (Destructuring and Template Literals)</a>
+          <a href="#pom-classes">Classes and Page Object Model (POM)</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>Recommended Practice</h3>
+          <p>
+            Practice writing Playwright tests using the concepts covered in this tutorial. Focus on creating reusable
+            page objects, handling asynchronous operations, and implementing assertions to verify expected behavior.
+          </p>
+        </div>
+        <div class="sidebar-links">
+          <a href="#async-await">Async/Await</a>
+          <a href="#es6-features">ES6 Features</a>
+          <a href="#pom-classes">Page Object Model</a>
+          <a href="#control-flow">Control Flow</a>
+          <a href="#dom">DOM Manipulation</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>How to use this tutorial</h3>
+          <ol>
+            <li>Read each section carefully.</li>
+            <li>Try the examples in your browser console.</li>
+            <li>Practice with automation scripts.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        Playwright with JavaScript tutorial – part of Falcon Geeks QA Practice Hub.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

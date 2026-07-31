@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript for QA – QA Automation Practice Hub</title>
+  <meta name="description"
+    content="JavaScript for QA tutorial: DOM, async, modules, and interview-focused topics for automation engineers using Playwright and others." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="./tutorial.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+             <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">QA Falcon Geeks<small>JavaScript Tutorial</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="selenium.html">Selenium</a>
+        <a href="playwright.html">Playwright</a>
+        <a href="java.html">Java</a>
+        <a href="javascript.html" class="active" aria-current="page">JavaScript</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 style="margin:0 0 0.5rem">JavaScript Tutorial</h1>
+    <p style="color:var(--muted);margin:0 0 1.5rem">
+      Learn JavaScript fundamentals for QA automation.
+    </p>
+
+    <div class="tutorial-layout">
+      <div class="tutorial-content">
+        <!-- Section 1: Introduction to JavaScript -->
+
+
+        <section class="main-panel" id="introduction">
+          <h2>Introduction to JavaScript</h2>
+          <p>
+            JavaScript is a programming language that powers interactive web experiences. It runs in browsers and on
+            servers (Node.js), making it essential for modern web development and test automation.
+          </p>
+          <p>
+            For QA engineers, JavaScript is valuable because many modern test automation frameworks like Playwright,
+            Cypress, and WebdriverIO support it natively. Understanding JS mechanics is key to writing reliable,
+            non-flaky automated scripts.
+          </p>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="variables">
+          <h2>Variables and Data Types</h2>
+          <p>
+            Variables store data values. Modern automation scripts heavily favor <code>const</code> for values that
+            shouldn't change (like locators and configuration imports) and <code>let</code> for variables that change
+            (like retry counters or dynamic text). Avoid using the legacy <code>var</code> keyword.
+          </p>
+          <p>
+            Common data types include:
+          </p>
+          <ul style="color:var(--text);margin:0 0 1rem;padding:0 0 0 1.2rem">
+            <li><strong>String:</strong> Text values like <code>"https://example.com"</code></li>
+            <li><strong>Number:</strong> Numeric values like timeout limits <code>30000</code></li>
+            <li><strong>Boolean:</strong> Flags like <code>true</code> or <code>false</code> for visible checks</li>
+            <li><strong>Array:</strong> Lists of items like element text collections <code>['Apple', 'Banana']</code>
+            </li>
+            <li><strong>Object:</strong> Configurations or test data payloads like
+              <code>{username: "admin", role: "QA"}</code></li>
+          </ul>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="functions">
+          <h2>Functions and Arrow Functions</h2>
+          <p>
+            Functions are reusable blocks of code. In UI automation, they are used to build helper utilities, custom
+            assertions, or shared actions. Modern frameworks like Playwright use short-hand <strong>Arrow
+              Functions</strong> (<code>() => {}</code>) extensively inside tests and hooks.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">// Standard Function for utility
+function getPageTitle(page) {
+  return page.title();
+}
+
+// Arrow Function widely used in Playwright / Cypress hooks
+const login = async (username, password) => {
+  // Logic to interact with text fields
+};</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="objects">
+          <h2>Objects and Arrays</h2>
+          <p>
+            Objects structure test data or environment configurations. Arrays are heavily used when dealing with lists
+            of web elements, such as grabbing all rows in a table or verifying dropdown values.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">const testConfig = {
+  env: "staging",
+  retries: 2,
+  targetUrls: ["/login", "/dashboard", "/settings"]
+};
+
+console.log(testConfig.env); // Access properties
+console.log(testConfig.targetUrls[0]); // Access array index</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="control-flow">
+          <h2>Control Flow (Conditionals & Loops)</h2>
+          <p>
+            While test steps should ideally be deterministic and linear, control flow is essential for complex parsing,
+            data-driven testing, or setting dynamic explicit waits. <code>if-else</code> structures evaluate conditions,
+            while <code>for...of</code> loops are excellent for iterating over element handles.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">const rowTexts = ["Row 1", "Delete", "Row 2"];
+
+for (const text of rowTexts) {
+  if (text === "Delete") {
+    console.log("Clicking the delete action item.");
+    // trigger action
+  }
+}</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="array-methods">
+          <h2>Array Methods (map, filter, find)</h2>
+          <p>
+            Instead of writing bulky loops to validate list elements, experienced QA engineers use modern array methods.
+            Use <code>map()</code> to convert an array of elements into text, <code>filter()</code> to find active
+            components, or <code>find()</code> to locate a targeted dataset.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">const prices = [10.99, 5.50, 99.00, 0.00];
+
+// Filter out free items
+const paidItems = prices.filter(price => price > 0);
+
+// Map numbers to strings with currency formatting
+const formattedPrices = prices.map(price => `$${price}`);</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="dom">
+          <h2>DOM Manipulation & Browser Context</h2>
+          <p>
+            The Document Object Model (DOM) represents the structure of your application under test. Frameworks interact
+            with it directly. Occasionally, you may need to execute raw JavaScript via <code>page.evaluate()</code> or
+            <code>cy.window()</code> to scroll elements, mock data, or modify hidden styling.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">// Script executed inside the browser page context to bypass rigid UI overlays
+document.getElementById("submit-btn").click();
+
+// Changing attributes directly for a workaround test condition
+document.querySelector('input[type="date"]').value = '2026-07-10';</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="async-await">
+          <h2>Asynchronous JavaScript (Promises and Async/Await)</h2>
+          <p>
+            Automation tasks are purely asynchronous: navigating a page, waiting for a network API, or clicking a button
+            takes time. Playwright depends heavily on <code>async</code> and <code>await</code> to handle these
+            operations sequentially without blocking runtime execution.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">// An async test block in modern test runner syntax
+async function executionFlow(page) {
+  await page.goto('https://example.com');
+  await page.fill('#username', 'QA_Lead');
+  await page.click('#submit');
+  // Always await promises to prevent flaky race-conditions
+}</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="es6-features">
+          <h2>Modern ES6+ (Destructuring and Template Literals)</h2>
+          <p>
+            <strong>Destructuring</strong> allows unpacking values from objects/arrays easily, often used to import
+            specific framework methods or extract response fields. <strong>Template Literals</strong> (backticks) permit
+            clean variable interpolation, crucial for dynamic XPaths or CSS selectors.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">// Destructuring directly out of a test fixture object
+const { page, request } = testContext; 
+
+// Template strings replace messy concatenation for locator queries
+const rowId = 5;
+const uniqueLocator = `table #row-${rowId} .delete-btn`;</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+        <section class="main-panel" id="pom-classes">
+          <h2>Classes and Page Object Model (POM)</h2>
+          <p>
+            Classes act as templates for creating objects. In automation design patterns, the <strong>Page Object Model
+              (POM)</strong> relies heavily on classes to encapsulate page elements and structural behavior away from
+            actual test step assertions.
+          </p>
+          <pre style="background:var(--surface-2);padding:1rem;border-radius:0.5rem;overflow-x:auto;">class LoginPage {
+  constructor(page) {
+    this.page = page;
+    this.usernameInput = '#username';
+    this.loginButton = '#submit';
+  }
+
+  async loginUser(user, pass) {
+    await this.page.fill(this.usernameInput, user);
+    await this.page.click(this.loginButton);
+  }
+}
+// Export or initialize this class cleanly within test suites</pre>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary">Try Example</button>
+          </div>
+        </section>
+
+
+      </div>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Quick Links</h2>
+        <div class="sidebar-links">
+          <a href="#introduction">Introduction to JavaScript</a>
+          <a href="#variables">Variables and Data Types</a>
+          <a href="#functions">Functions and Arrow Functions</a>
+          <a href="#objects">Objects and Arrays</a>
+          <a href="#control-flow">Control Flow (Conditionals & Loops)</a>
+          <a href="#array-methods">Array Methods (map, filter, find)</a>
+          <a href="#async-await">Asynchronous JavaScript (Promises and Async/Await)</a>
+          <a href="#es6-features">Modern ES6+ (Destructuring and Template Literals)</a>
+          <a href="#pom-classes">Classes and Page Object Model (POM)</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>Recommended Practice</h3>
+          <p>
+            After reading each section, try the examples in your browser console and then implement them in your automation scripts. This hands-on approach will solidify your understanding of JavaScript fundamentals for QA.
+          </p>
+        </div>
+        <div class="sidebar-links">
+          <a href="#async-await">Async/Await</a>
+          <a href="#es6-features">ES6 Features</a>
+          <a href="#pom-classes">Page Object Model</a>
+          <a href="#control-flow">Control Flow</a>        
+          <a href="#dom">DOM Manipulation</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>How to use this tutorial</h3>
+          <ol>
+            <li>Read each section carefully.</li>
+            <li>Try the examples in your browser console.</li>
+            <li>Practice with automation scripts.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        JavaScript for QA tutorial – part of Falcon Geeks QA Practice Hub.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

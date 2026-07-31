@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selenium with Java – QA Automation Practice Hub</title>
+  <meta name="description" content="Selenium WebDriver with Java tutorial: setup, locators, waits, assertions, dialogs, frames, and interview-focused topics." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+             <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">QA Falcon Geeks<small>Selenium Tutorial</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="selenium.html" class="active" aria-current="page">Selenium</a>
+        <a href="playwright.html">Playwright</a>
+        <a href="java.html">Java</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <div class="page">
+    <h1>Selenium with Java</h1>
+    <p style="color:var(--muted);margin:0 0 1.25rem">
+      Learn Selenium WebDriver with Java through practical examples and interview-focused topics.
+    </p>
+
+    <div class="tutorial-layout">
+      <main class="tutorial-content">
+        <section class="main-panel tutorial-block">
+          <h2>Setup and Basics</h2>
+          <p>Core setup steps for Selenium WebDriver with Java.</p>
+          <ul class="tutorial-list">
+            <li>Install JDK 17+ and set JAVA_HOME.</li>
+            <li>Create a Maven or Gradle project.</li>
+            <li>Add Selenium and WebDriverManager dependencies.</li>
+            <li>Write your first test class and run it.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>// Example: Open browser and navigate
+WebDriver driver = new ChromeDriver();
+driver.get("https://example.com");
+System.out.println(driver.getTitle());
+driver.quit();</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Locators in Selenium</h2>
+          <p>Common locator strategies with examples.</p>
+          <ul class="tutorial-list">
+            <li>id: <code>driver.findElement(By.id("username"))</code></li>
+            <li>name: <code>driver.findElement(By.name("email"))</code></li>
+            <li>className, tagName, linkText, partialLinkText</li>
+            <li>CSS selector and XPath for complex cases</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>// CSS and XPath examples
+driver.findElement(By.cssSelector("input[type='email']"));
+driver.findElement(By.xpath("//button[normalize-space()='Login']"));</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Waits and Synchronization</h2>
+          <p>Implicit waits, explicit waits, and best practices.</p>
+          <ul class="tutorial-list">
+            <li>Use explicit waits for dynamic elements.</li>
+            <li>Avoid mixing implicit and explicit waits.</li>
+            <li>Wait for visibility, clickability, or text presence.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(
+  By.cssSelector("button.btn-primary")
+));
+btn.click();</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Assertions and Validation</h2>
+          <p>Use TestNG or JUnit for assertions.</p>
+          <ul class="tutorial-list">
+            <li>Assert titles, URLs, text, and attributes.</li>
+            <li>Use soft assertions for multiple checks.</li>
+            <li>Combine with Page Object Model for structure.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>Assert.assertEquals(driver.getTitle(), "Expected Title");
+Assert.assertTrue(element.isDisplayed());
+String text = element.getText();
+Assert.assertEquals(text, "Welcome back");</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Alerts, Frames, and Windows</h2>
+          <p>Handle dialogs, iframes, and multiple tabs/windows.</p>
+          <ul class="tutorial-list">
+            <li>Alerts: <code>driver.switchTo().alert()</code></li>
+            <li>Frames: <code>driver.switchTo().frame()</code></li>
+            <li>Windows: iterate <code>driver.getWindowHandles()</code></li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>// Alert example
+Alert alert = driver.switchTo().alert();
+String msg = alert.getText();
+alert.accept();
+
+// Frame example
+driver.switchTo().frame("iframe-id");
+// interact with elements inside
+driver.switchTo().parentFrame();</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Interview Topics</h2>
+          <p>Common Selenium + Java interview questions.</p>
+          <ul class="tutorial-list">
+            <li>Difference between implicit and explicit waits.</li>
+            <li>How to handle stale element reference?</li>
+            <li>Page Object Model and its benefits.</li>
+            <li>Handling dropdowns, tables, and dynamic content.</li>
+            <li>Parallel execution with TestNG or JUnit.</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Quick Links</h2>
+        <div class="sidebar-links">
+          <a href="selenium.html">Selenium</a>
+          <a href="playwright.html">Playwright</a>
+          <a href="java.html">Java for QA</a>
+          <a href="javascript.html">JavaScript for QA</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>Practice ideas</h3>
+          <ol>
+            <li>Automate login on the Banking demo.</li>
+            <li>Write tests for product search and cart on the Store demo.</li>
+            <li>Automate travel search and booking flow.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        Selenium with Java tutorial – part of Falcon Geeks QA Practice Hub.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

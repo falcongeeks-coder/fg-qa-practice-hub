@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java for QA – QA Automation Practice Hub</title>
+  <meta name="description"
+    content="Java for QA tutorial: OOP, collections, strings, exceptions, and interview-focused topics for automation engineers." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+             <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">QA Falcon Geeks<small>Java Tutorial</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="selenium.html">Selenium</a>
+        <a href="playwright.html">Playwright</a>
+        <a href="java.html" class="active" aria-current="page">Java</a>
+        <a href="javascript.html">JavaScript</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <div class="page">
+    <h1>Java for QA</h1>
+    <p style="color:var(--muted);margin:0 0 1.25rem">
+      Core Java concepts that matter for automation engineers, with interview-focused topics.
+    </p>
+
+    <div class="tutorial-layout">
+      <main class="tutorial-content">
+        <section class="main-panel tutorial-block">
+          <h2>Java Basics</h2>
+          <p>Variables, data types, operators, and control flow.</p>
+          <ul class="tutorial-list">
+            <li>Primitive types: int, double, boolean, char.</li>
+            <li>Reference types: String, arrays, custom classes.</li>
+            <li>Operators: arithmetic, comparison, logical.</li>
+            <li>Control flow: if-else, switch, loops (for, while).</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>int count = 5;
+if (count > 0) {
+    System.out.println("Count is positive");
+} else {    
+    System.out.println("Count is zero or negative");
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Methods and Parameters</h2>
+          <p>Defining and calling methods, passing arguments, and return values.</p>
+          <ul class="tutorial-list">
+            <li>Method signature: access modifier, return type, name, parameters.</li>
+            <li>Overloading: same method name with different parameters.</li>
+            <li>Return values: void vs specific types.</li>
+            <li>Calling methods from other classes.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public int add(int a, int b) {
+    return a + b;
+}
+int sum = add(3, 4);</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Control Flow and Loops</h2>
+          <p>Decision-making and iteration in Java.</p>
+          <ul class="tutorial-list">
+            <li>If-else statements for branching logic.</li>
+            <li>Switch-case for multiple conditions.</li>
+            <li>For loops for fixed iterations.</li>
+            <li>While and do-while loops for conditional iterations.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>for (int i = 0; i < 5; i++) {
+    System.out.println("Iteration: " + i);
+}
+int j = 0;
+while (j < 5) { 
+    System.out.println("While loop: " + j);
+    j++;
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Arrays and Lists</h2>
+          <p>Storing and accessing collections of data.</p>
+          <ul class="tutorial-list">
+            <li>Arrays: fixed-size, indexed collection.</li>
+            <li>ArrayList: dynamic-size list from Collections framework.</li>
+            <li>Accessing elements by index.</li>
+            <li>Iterating with for-each loops.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>String[] fruits = {"Apple", "Banana", "Cherry"};
+for (String f : fruits) {
+    System.out.println(f);
+}
+List<String> colors = new ArrayList<>();
+colors.add("Red");
+colors.add("Green");
+for (String c : colors) { 
+    System.out.println(c);
+}</pre>
+          </div>
+        </section>
+        <section class="main-panel tutorial-block">
+          <h2>Java Streams</h2>
+          <p>Functional-style operations on collections.</p>
+          <ul class="tutorial-list">
+            <li>Stream creation from collections.</li>
+            <li>Intermediate operations: filter, map, sorted.</li>
+            <li>Terminal operations: forEach, collect, reduce.</li>
+            <li>Using method references and lambda expressions.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
+names.stream()
+    .filter(n -> n.startsWith("A"))
+    .forEach(System.out::println);</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Java Generics</h2>
+          <p>Type-safe collections and methods.</p>
+          <ul class="tutorial-list">
+            <li>Generic classes and interfaces.</li>
+            <li>Type parameters for collections (e.g., List&lt;String&gt;).</li>
+            <li>Generic methods with type parameters.</li>
+            <li>Benefits: compile-time type checking and code reuse.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public class Box<T> {
+    private T content;
+    public void setContent(T content) {
+        this.content = content;
+    }
+    public T getContent() {
+        return content;
+    }
+}
+Box<String> stringBox = new Box<>();
+stringBox.setContent("Hello");
+String value = stringBox.getContent();</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Java Annotations</h2>
+          <p>Metadata for classes, methods, and fields.</p>
+          <ul class="tutorial-list">
+            <li>Built-in annotations: @Override, @Deprecated, @SuppressWarnings.</li>
+            <li>Custom annotations for test frameworks.</li>
+            <li>Retention policies: SOURCE, CLASS, RUNTIME.</li>
+            <li>Using reflection to process annotations.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>@Override
+public String toString() {
+    return "Custom object representation";
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>OOP Concepts</h2>
+          <p>Object-oriented programming basics for test automation.</p>
+          <ul class="tutorial-list">
+            <li>Classes and objects: model pages and data.</li>
+            <li>Encapsulation: private fields with getters/setters.</li>
+            <li>Inheritance: base test classes and utilities.</li>
+            <li>Polymorphism: interfaces and method overriding.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public class LoginPage {
+    private WebDriver driver;
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+    public void login(String user, String pass) {
+        // locate and fill fields, click login
+    }
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Inheritance</h2>
+          <p>Extending classes and reusing code.</p>
+          <ul class="tutorial-list">
+            <li>Base classes for common functionality.</li>
+            <li>Derived classes inherit fields and methods.</li>
+            <li>Method overriding for specific behavior.</li>
+            <li>Use of super keyword to access parent class members.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public class BaseTest {
+    public void setup() {
+        // common setup code
+    }
+}
+public class LoginTest extends BaseTest {
+    @Test
+    public void testLogin() {
+        setup(); // inherited method
+        // test login functionality
+    }
+}</pre>
+          </div>
+        </section>
+
+
+        <section class="main-panel tutorial-block">
+          <h2>Interfaces and Abstract Classes</h2>
+          <p>Defining contracts and shared behavior.</p>
+          <ul class="tutorial-list">
+            <li>Interfaces: define methods without implementation.</li>
+            <li>Abstract classes: can have both abstract and concrete methods.</li>
+            <li>Implementing interfaces in classes.</li>
+            <li>Extending abstract classes for shared functionality.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public interface Clickable {
+    void click();
+}
+public abstract class BasePage {
+    public abstract void open();
+}
+public class LoginPage extends BasePage implements Clickable {
+    @Override
+    public void open() {
+        // open login page
+    }
+    @Override
+    public void click() {
+        // click login button
+    }
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Encapsulation</h2>
+          <p>Hiding implementation details and exposing public methods.</p>
+          <ul class="tutorial-list">
+            <li>Private fields with public getters and setters.</li>
+            <li>Control access to class members.</li>
+            <li>Maintain internal state integrity.</li>
+            <li>Use encapsulation in page objects and utilities.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public class User {
+    private String username;
+    public String getUsername() {
+        return username;
+    } 
+    public void setUsername(String username) {
+        this.username = username;
+    }
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Polymorphism</h2>
+          <p>Using a single interface to represent different underlying forms.</p>
+          <ul class="tutorial-list">
+            <li>Method overriding in subclasses.</li>
+            <li>Interfaces allow different implementations.</li>
+            <li>Dynamic method dispatch at runtime.</li>
+            <li>Use polymorphism for flexible test design.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public interface Shape {
+    void draw();
+}
+public class Circle implements Shape {
+    @Override
+    public void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+public class Square implements Shape {
+    @Override
+    public void draw() {
+        System.out.println("Drawing Square");
+    }
+}
+Shape shape1 = new Circle();  
+Shape shape2 = new Square();
+shape1.draw(); // Drawing Circle
+shape2.draw(); // Drawing Square</pre>
+          </div>
+        </section>
+        <section class="main-panel tutorial-block">
+          <h2>Abstraction</h2>
+          <p>Hiding complex implementation details and exposing a simple interface.</p>
+          <ul class="tutorial-list">
+            <li>Abstract classes and interfaces provide abstraction.</li>
+            <li>Focus on what an object does rather than how it does it.</li>
+            <li>Use abstraction to simplify test code and page objects.</li>
+            <li>Encourage loose coupling between components.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public abstract class Vehicle {
+    public abstract void start();
+}
+public class Car extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Car is starting");  
+  }
+}
+Vehicle myCar = new Car();
+myCar.start(); // Car is starting</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Java Packages</h2>
+          <p>Organizing classes and avoiding naming conflicts.</p>
+          <ul class="tutorial-list">
+            <li>Use packages to group related classes.</li>
+            <li>Package naming conventions: reverse domain name.</li>
+            <li>Import statements to use classes from other packages.</li>
+            <li>Access modifiers: public, protected, private, default.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>package com.example.pages;
+public class LoginPage {
+    // page object code
+}
+import com.example.pages.LoginPage; 
+LoginPage loginPage = new LoginPage();</pre>
+          </div>
+        </section>
+        <section class="main-panel tutorial-block">
+          <h2>Constructors</h2>
+          <p>Special methods used to initialize objects of a class.</p>
+          <ul class="tutorial-list">
+            <li>Constructors have the same name as the class.</li>
+            <li>Constructors are called when an object of the class is created.</li>
+            <li>Constructors can be overloaded.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public class Student {
+    private String name;
+    private int age;
+
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Java Access Modifiers</h2>
+          <p>Control visibility of classes, methods, and fields.</p>
+          <ul class="tutorial-list">
+            <li>public: accessible from anywhere.</li>
+            <li>protected: accessible within the same package and subclasses.</li>
+            <li>default (no modifier): accessible within the same package.</li>
+            <li>private: accessible only within the same class.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>public class Example {
+    private int secretValue;
+    public int getSecretValue() {
+        return secretValue;
+    }
+    public void setSecretValue(int value) {
+        this.secretValue = value;
+    }
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>String Class and Methods</h2>
+          <ul class="tutorial-list">
+            <li>charAt() // returns the character at a specific index</li>
+            <li>length() // returns the length of the string</li>
+            <li>substring() // returns a portion of the string</li>
+            <li>indexOf() // returns the index of a character or substring</li>
+            <li>toUpperCase() / toLowerCase() // converts the string to upper or lower case</li>
+            <li>trim() // removes leading and trailing whitespace</li>
+            <li>replace() // replaces occurrences of a substring</li>
+            <li>split() // splits the string into an array of substrings</li>
+
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>String text = "  Hello World  ";
+System.out.println(text.trim()); // "Hello World"
+String[] words = text.trim().split(" ");
+for (String word : words) {
+    System.out.println(word);   
+}</pre>
+          </div>
+          <p>Example for CharAt()</p>
+          <pre>String str = "Hello";
+char ch = str.charAt(1); // 'e'</pre>
+          <p>Example for Length()</p>
+          <pre>String str = "Hello";
+int len = str.length(); // 5</pre>
+          <p>Example for Substring()</p>
+          <pre>String str = "Hello";
+String sub = str.substring(1, 4); // "ell"</pre>
+          <p>Example for IndexOf()</p>
+          <pre>String str = "Hello";
+int index = str.indexOf('e'); // 1</pre>
+          <p>Example for ToUpperCase() and ToLowerCase()</p>
+          <pre>String str = "Hello";
+String upper = str.toUpperCase(); // "HELLO"
+String lower = str.toLowerCase(); // "hello"</pre>
+          <p>Example for Replace()</p>
+          <pre>String str = "Hello World";
+String replaced = str.replace("World", "Java"); // "Hello Java"</pre>
+          <p>Example for Split()</p>
+          <pre>String str = "apple,banana,cherry";
+String[] fruits = str.split(",");
+for (String fruit : fruits) {
+    System.out.println(fruit);  
+}</pre>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Collections Framework</h2>
+          <p>List, Set, Map, and common operations.</p>
+          <ul class="tutorial-list">
+            <li>List: ordered, allows duplicates.</li>
+            <li>Set: unique elements.</li>
+            <li>Map: key–value pairs.</li>
+            <li>Iteration with for-each and streams.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>List<String> browsers = new ArrayList<>();
+browsers.add("Chrome");
+browsers.add("Firefox");
+
+for (String b : browsers) {
+    System.out.println(b);
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Strings and Common APIs</h2>
+          <p>String handling, equals vs ==, and useful methods.</p>
+          <ul class="tutorial-list">
+            <li>String is immutable; use <code>equals()</code> for comparison.</li>
+            <li>Common methods: <code>substring</code>, <code>contains</code>, <code>split</code>, <code>trim</code>.
+            </li>
+            <li>StringBuilder for mutable strings.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>String title = driver.getTitle();
+if (title.contains("Dashboard")) {
+    System.out.println("Login successful");
+}
+String[] parts = "a,b,c".split(",");</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Exceptions and Error Handling</h2>
+          <p>Try-catch, throw, and custom exceptions.</p>
+          <ul class="tutorial-list">
+            <li>Checked vs unchecked exceptions.</li>
+            <li>Use try-catch-finally or try-with-resources.</li>
+            <li>Throw meaningful exceptions for test failures.</li>
+          </ul>
+          <div class="code-card" style="margin-top:0.75rem">
+            <pre>try {
+    WebElement el = driver.findElement(By.id("x"));
+} catch (NoSuchElementException e) {
+    System.out.println("Element not found");
+}</pre>
+          </div>
+        </section>
+
+        <section class="main-panel tutorial-block">
+          <h2>Interview Topics for Java QA</h2>
+          <p>Common Java questions in automation interviews.</p>
+          <ul class="tutorial-list">
+            <li>Difference between == and equals() for strings.</li>
+            <li>List vs Set vs Map and when to use each.</li>
+            <li>OOP concepts with real framework examples.</li>
+            <li>Exception handling in test code.</li>
+            <li>Basic stream API usage for data processing.</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Quick Links</h2>
+        <div class="sidebar-links">
+          <a href="selenium.html">Selenium</a>
+          <a href="playwright.html">Playwright</a>
+          <a href="java.html">Java for QA</a>
+          <a href="javascript.html">JavaScript for QA</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>Practice ideas</h3>
+          <ol>
+            <li>Implement Page Object classes for the Banking demo.</li>
+            <li>Use collections to manage test data.</li>
+            <li>Write utility methods using strings and streams.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        Java for QA tutorial – part of Falcon Geeks QA Practice Hub.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

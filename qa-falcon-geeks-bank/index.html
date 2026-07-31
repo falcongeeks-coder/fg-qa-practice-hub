@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Falcon Geeks Bank Demo | Practice Banking Website</title>
+  <meta name="description" content="Production-like dummy banking website for Selenium, Playwright, Cypress, Java, and Python automation practice." />
+  <meta name="keywords" content="QA, test automation, selenium, playwright, cypress, java, python, banking website, dummy bank, practice site" />
+  <meta name="author" content="Falcon Geeks" />
+  <link rel="icon" href="../assets/logo/FGlogoEmbelem.png" type="image/png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amethysta&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header>
+      <div class="container">
+        <nav class="nav" id="topNav" aria-label="Main navigation">
+          <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Bank<small>Trust & Integrity</small></span>
+      </a>
+
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+            <span></span><span></span><span></span>
+          </button>
+
+          <div class="nav-links" id="mobileNav">
+            <a href="#home" class="active">Home</a>
+            <a href="#auth">Login</a>
+            <a href="#banking">Banking</a>
+            <a href="#transfersPanel">Transfers</a>
+            <a href="#paymentsPanel">Payments</a>
+            <a href="#supportPanel">Support</a>
+          </div>
+
+          <div class="nav-actions">
+            <button class="btn btn-soft" id="demoFillBtn" type="button">Fill Demo Login</button>
+            <a href="#auth" class="btn btn-primary">Secure Sign In</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-grid">
+            <article class="hero-panel stagger" aria-labelledby="heroTitle">
+              <div class="hero-copy">
+                <span class="eyebrow">Automation-ready banking interface</span>
+                <h1 id="heroTitle">Your go-to banking playground for test automation.</h1>
+                <p>
+                  Built for Selenium, Java, Python, javascript, Playwright, Cypress, and end-to-end QA tutorials.
+                  Practice login flows, OTP verification, fund transfers, bill payments, beneficiary management,
+                  profile updates, transaction history, filtering, downloads, support requests, and more.
+                </p>
+
+               
+              </div>
+
+              
+            </article>
+
+            <aside class="hero-side">
+              <div class="glass-panel showcase reveal">
+                <div class="showcase-top">
+                  <div>
+                    <span class="eyebrow">Live demo state</span>
+                    <h2 style="font-size:2.3rem; margin-top:.7rem;">Retail digital banking</h2>
+                  </div>
+                  <div class="chip">
+                    <span class="chip-dot"></span>
+                    Sandbox Online
+                  </div>
+                </div>
+
+                <div class="bank-card" aria-label="Demo debit card">
+                  <div class="small">Falcon Geeks Signature</div>
+                  <div class="number">4821&nbsp;&nbsp;9021&nbsp;&nbsp;1144&nbsp;&nbsp;7788</div>
+                  <div class="footer">
+                    <div>
+                      <div class="small">Card Holder</div>
+                      <strong>Olivia Carter</strong>
+                    </div>
+                    <div>
+                      <div class="small">Valid Thru</div>
+                      <strong>12/29</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-panel quick-glance reveal">
+                <div class="mini-metric">
+                  <span class="muted">Current Balance</span>
+                  <strong id="heroBalance">$24,860.45</strong>
+                  <span class="pill credit">+2.4% this month</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="muted">Upcoming Bills</span>
+                  <strong id="upcomingBillCount">3</strong>
+                  <span class="pill pending">Due this week</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="muted">Beneficiaries</span>
+                  <strong id="beneficiaryCountTop">4</strong>
+                  <span class="pill completed">Ready to transfer</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="muted">Support Tickets</span>
+                  <strong id="ticketCountTop">2</strong>
+                  <span class="pill pending">1 awaiting reply</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="feature-band reveal">
+            <div class="feature-line">
+              <strong>Authentication</strong>
+              <p class="muted">Username, password, remember-me, OTP, logout, session state.</p>
+            </div>
+            <div class="feature-line">
+              <strong>Money Movement</strong>
+              <p class="muted">Internal transfer, beneficiary transfer, scheduled payment, validation states.</p>
+            </div>
+            <div class="feature-line">
+              <strong>Test Data Hooks</strong>
+              <p class="muted">Stable IDs, dynamic tables, filters, toasts, tabs, and modal flows.</p>
+            </div>
+            <div class="feature-line">
+              <strong>Admin-like Patterns</strong>
+              <p class="muted">Profile updates, transaction exports, account overview, support forms.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="auth">
+        <div class="container">
+          <div class="auth-wrap">
+            <div class="glass-panel auth-copy">
+              <div>
+                <span class="eyebrow">Secure access</span>
+                <h2>Sign in the way a modern bank feels.</h2>
+                <p class="muted" style="margin-top:1rem; max-width:58ch;">
+                  Use this area to automate multi-step authentication, field validation, remember-me behavior,
+                  OTP verification, invalid credentials, success alerts, and stateful dashboard access.
+                </p>
+
+                <div class="auth-points">
+                  <div class="auth-point">
+                    <div class="auth-icon">01</div>
+                    <div>
+                      <strong>Valid demo credentials</strong>
+                      <p class="muted">Username: <b>demo.user</b> / Password: <b>Bank@123</b></p>
+                    </div>
+                  </div>
+                  <div class="auth-point">
+                    <div class="auth-icon">02</div>
+                    <div>
+                      <strong>OTP step enabled</strong>
+                      <p class="muted">Use OTP <b>246810</b> after successful credential submission.</p>
+                    </div>
+                  </div>
+                  <div class="auth-point">
+                    <div class="auth-icon">03</div>
+                    <div>
+                      <strong>Automation friendly selectors</strong>
+                      <p class="muted">Named forms, IDs, buttons, dynamic content, and clear workflows.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="login-meta">
+                <span class="chip">Demo Customer ID: CUST-10045</span>
+                <span class="chip">Primary Account: 0192837465</span>
+                <span class="chip">Branch: Downtown Central</span>
+              </div>
+            </div>
+
+            <div class="glass-panel login-card">
+              <div class="tabs" role="tablist" aria-label="Authentication tabs">
+                <button class="tab-btn active" data-tab="loginPanel" role="tab" aria-selected="true" type="button">Login</button>
+                <button class="tab-btn" data-tab="otpPanel" role="tab" aria-selected="false" type="button">OTP Verification</button>
+                <button class="tab-btn" data-tab="recoverPanel" role="tab" aria-selected="false" type="button">Recover Access</button>
+              </div>
+
+              <div class="status" id="authStatus" aria-live="polite"></div>
+
+              <section class="tab-panel active" id="loginPanel" role="tabpanel">
+                <div class="panel-title">
+                  <div>
+                    <h3>Internet Banking Login</h3>
+                    <p class="panel-sub">Enter customer credentials to continue.</p>
+                  </div>
+                </div>
+
+                <form id="loginForm" class="inline-form" autocomplete="on">
+                  <div class="field">
+                    <label for="loginUsername">Username</label>
+                    <input id="loginUsername" name="username" type="text" placeholder="Enter username" value="" />
+                  </div>
+
+                  <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" placeholder="Enter password" value="" />
+                  </div>
+
+                  <div class="remember">
+                    <label class="checkbox" for="rememberMe">
+                      <input id="rememberMe" name="rememberMe" type="checkbox" />
+                      Remember this device
+                    </label>
+                    <button type="button" class="btn btn-soft" id="togglePasswordBtn">Show Password</button>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Login</button>
+                    <button type="button" class="btn btn-soft" id="clearLoginBtn">Clear</button>
+                    <button type="button" class="btn btn-accent" id="prefillLoginBtn">Use Demo Credentials</button>
+                  </div>
+                </form>
+
+                <div class="helper-links">
+                  <button type="button" data-tab-target="recoverPanel">Forgot Username?</button>
+                  <button type="button" data-tab-target="recoverPanel">Forgot Password?</button>
+                </div>
+              </section>
+
+              <section class="tab-panel" id="otpPanel" role="tabpanel">
+                <div class="panel-title">
+                  <div>
+                    <h3>Enter One-Time Password</h3>
+                    <p class="panel-sub">Use the 6-digit OTP to complete authentication.</p>
+                  </div>
+                </div>
+
+                <form id="otpForm" class="inline-form" autocomplete="off">
+                  <div class="field">
+                    <label for="otpCode1">OTP Code</label>
+                    <div class="otp-group">
+                      <input id="otpCode1" maxlength="1" inputmode="numeric" />
+                      <input id="otpCode2" maxlength="1" inputmode="numeric" />
+                      <input id="otpCode3" maxlength="1" inputmode="numeric" />
+                      <input id="otpCode4" maxlength="1" inputmode="numeric" />
+                      <input id="otpCode5" maxlength="1" inputmode="numeric" />
+                      <input id="otpCode6" maxlength="1" inputmode="numeric" />
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="verifyOtpBtn">Verify OTP</button>
+                    <button type="button" class="btn btn-soft" id="resendOtpBtn">Resend OTP</button>
+                    <button type="button" class="btn btn-soft" id="fillOtpBtn">Use Demo OTP</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="tab-panel" id="recoverPanel" role="tabpanel">
+                <div class="panel-title">
+                  <div>
+                    <h3>Recover Access</h3>
+                    <p class="panel-sub">Dummy form for forgot username/password scenarios.</p>
+                  </div>
+                </div>
+
+                <form id="recoverForm" class="inline-form">
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="recoverType">Recovery Type</label>
+                      <select id="recoverType" name="recoverType">
+                        <option value="username">Recover Username</option>
+                        <option value="password">Reset Password</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="recoverCustomerId">Customer ID</label>
+                      <input id="recoverCustomerId" name="recoverCustomerId" type="text" placeholder="CUST-10045" />
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="recoverEmail">Registered Email</label>
+                      <input id="recoverEmail" name="recoverEmail" type="email" placeholder="name@example.com" />
+                    </div>
+                    <div class="field">
+                      <label for="recoverPhone">Registered Mobile</label>
+                      <input id="recoverPhone" name="recoverPhone" type="tel" placeholder="+1 555 000 0000" />
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-accent" id="recoverSubmitBtn">Submit Request</button>
+                    <button type="reset" class="btn btn-soft">Reset</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="banking">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Customer workspace</span>
+              <h2>Banking dashboard</h2>
+            </div>
+            <p class="muted">Visible after successful OTP verification. All modules remain on-page for E2E testing.</p>
+          </div>
+
+          <div class="dashboard-shell" id="dashboardShell" aria-live="polite">
+            <div class="dashboard-lock" id="dashboardLock">
+              <div class="dashboard-lock-card">
+                <strong>Dashboard locked until OTP verification</strong>
+                <p class="muted">All modules stay rendered in the DOM for end-to-end automation, but interaction is enabled only after successful OTP verification.</p>
+              </div>
+            </div>
+
+            <div class="app-grid">
+              <aside class="glass-panel sidebar">
+                <div class="panel-title" style="margin-bottom:.5rem;">
+                  <div>
+                    <h3 style="font-size:1.8rem;">Modules</h3>
+                    <p class="panel-sub">Jump to key banking flows</p>
+                  </div>
+                </div>
+
+                <div class="sidebar-nav">
+                  <button class="side-link active" data-scroll="#dashboardPanel" type="button">Dashboard <span class="badge">01</span></button>
+                  <button class="side-link" data-scroll="#accountsPanel" type="button">Accounts <span class="badge">02</span></button>
+                  <button class="side-link" data-scroll="#transfersPanel" type="button">Transfers <span class="badge">03</span></button>
+                  <button class="side-link" data-scroll="#beneficiariesPanel" type="button">Beneficiaries <span class="badge">04</span></button>
+                  <button class="side-link" data-scroll="#paymentsPanel" type="button">Bill Pay <span class="badge">05</span></button>
+                  <button class="side-link" data-scroll="#transactionsPanel" type="button">Transactions <span class="badge">06</span></button>
+                  <button class="side-link" data-scroll="#cardsPanel" type="button">Cards <span class="badge">07</span></button>
+                  <button class="side-link" data-scroll="#profilePanel" type="button">Profile <span class="badge">08</span></button>
+                  <button class="side-link" data-scroll="#supportPanel" type="button">Support <span class="badge">09</span></button>
+                </div>
+
+                <div class="form-actions" style="margin-top:1rem;">
+                  <button class="btn btn-primary" id="logoutBtn" type="button">Logout</button>
+                  <button class="btn btn-soft" id="resetDemoBtn" type="button">Reset Demo Data</button>
+                </div>
+              </aside>
+
+              <div class="workspace">
+                <section class="glass-panel panel" id="dashboardPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Welcome back, <span id="customerFirstName">Olivia</span></h3>
+                      <p class="panel-sub">Session status: <span id="sessionState">Logged out</span></p>
+                    </div>
+                    <span class="chip" id="lastLoginChip">Last login: Today, 08:45 AM</span>
+                  </div>
+
+                  <div class="account-overview">
+                    <div class="balance-strip">
+                      <div class="balance-main">
+                        <span class="eyebrow">Primary checking</span>
+                        <strong id="primaryBalance">$24,860.45</strong>
+                        <p class="muted">Account No: <span id="primaryAccountNo">0192837465</span> · Available balance updates instantly after transfers and payments.</p>
+                      </div>
+                      <div class="balance-meta">
+                        <div class="meta-row"><span>Account Type</span><strong>Checking</strong></div>
+                        <div class="meta-row"><span>Branch</span><strong>Downtown Central</strong></div>
+                        <div class="meta-row"><span>Currency</span><strong>USD</strong></div>
+                        <div class="meta-row"><span>Status</span><strong>Active</strong></div>
+                      </div>
+                    </div>
+
+                    <div class="overview-actions">
+                      <div class="action-tile">
+                        <div>
+                          <span class="muted">Savings balance</span>
+                          <h4 style="font-size:2rem; margin-top:.45rem;" id="savingsBalance">$56,120.00</h4>
+                        </div>
+                        <span class="pill completed">Goal on track</span>
+                      </div>
+                      <div class="action-tile">
+                        <div>
+                          <span class="muted">Credit card due</span>
+                          <h4 style="font-size:2rem; margin-top:.45rem;" id="cardDueBalance">$1,245.92</h4>
+                        </div>
+                        <span class="pill pending">Due in 5 days</span>
+                      </div>
+                      <div class="action-tile">
+                        <div>
+                          <span class="muted">Recent transfer</span>
+                          <h4 style="font-size:1.65rem; margin-top:.45rem;" id="recentTransferText">Payroll Deposit</h4>
+                        </div>
+                        <span class="pill credit">+$4,850.00</span>
+                      </div>
+                      <div class="action-tile">
+                        <div>
+                          <span class="muted">Pending approvals</span>
+                          <h4 style="font-size:2rem; margin-top:.45rem;" id="pendingApprovalsCount">1</h4>
+                        </div>
+                        <span class="pill pending">Needs review</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="glass-panel panel" id="accountsPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Accounts summary</h3>
+                      <p class="panel-sub">Dummy account list with testable balances and account details.</p>
+                    </div>
+                  </div>
+
+                  <div class="grid-3">
+                    <div class="action-tile">
+                      <div>
+                        <span class="eyebrow">Checking</span>
+                        <h4 style="font-size:2rem; margin-top:.6rem;">Falcon Geeks Everyday</h4>
+                        <p class="muted" style="margin-top:.6rem;">Account: 0192837465</p>
+                      </div>
+                      <strong id="checkingCardBalance" style="font-size:2rem;">$24,860.45</strong>
+                    </div>
+                    <div class="action-tile">
+                      <div>
+                        <span class="eyebrow">Savings</span>
+                        <h4 style="font-size:2rem; margin-top:.6rem;">Falcon Geeks Reserve</h4>
+                        <p class="muted" style="margin-top:.6rem;">Account: 7782349012</p>
+                      </div>
+                      <strong id="savingsCardBalance" style="font-size:2rem;">$56,120.00</strong>
+                    </div>
+                    <div class="action-tile">
+                      <div>
+                        <span class="eyebrow">Credit</span>
+                        <h4 style="font-size:2rem; margin-top:.6rem;">Signature Platinum</h4>
+                        <p class="muted" style="margin-top:.6rem;">Card ending: 7788</p>
+                      </div>
+                      <strong id="creditCardOutstanding" style="font-size:2rem;">$1,245.92 due</strong>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="glass-panel panel" id="transfersPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Transfer funds</h3>
+                      <p class="panel-sub">Supports internal transfers and beneficiary transfers with validation.</p>
+                    </div>
+                  </div>
+
+                  <div class="status" id="transferStatus" aria-live="polite"></div>
+
+                  <form id="transferForm" class="inline-form">
+                    <div class="grid-2">
+                      <div class="field">
+                        <label for="transferType">Transfer Type</label>
+                        <select id="transferType" name="transferType">
+                          <option value="internal">Between My Accounts</option>
+                          <option value="beneficiary">To Saved Beneficiary</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="transferReference">Reference</label>
+                        <input id="transferReference" name="transferReference" type="text" placeholder="Rent, savings, invoice, etc." />
+                      </div>
+                    </div>
+
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="fromAccount">From Account</label>
+                        <select id="fromAccount" name="fromAccount">
+                          <option value="checking">Checking - 0192837465</option>
+                          <option value="savings">Savings - 7782349012</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="toAccount">To Account / Beneficiary</label>
+                        <select id="toAccount" name="toAccount">
+                          <option value="savings">Savings - 7782349012</option>
+                          <option value="checking">Checking - 0192837465</option>
+                          <option value="beneficiary-1">Emma Stone - 4550011288</option>
+                          <option value="beneficiary-2">Liam Johnson - 6712390044</option>
+                          <option value="beneficiary-3">Noah Smith - 8344552190</option>
+                          <option value="beneficiary-4">Ava Martinez - 9981200456</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="transferAmount">Amount</label>
+                        <input id="transferAmount" name="transferAmount" type="number" min="1" step="0.01" placeholder="0.00" />
+                      </div>
+                    </div>
+
+                    <div class="grid-2">
+                      <div class="field">
+                        <label for="transferDate">Transfer Date</label>
+                        <input id="transferDate" name="transferDate" type="date" />
+                      </div>
+                      <div class="field">
+                        <label for="transferNote">Notes</label>
+                        <input id="transferNote" name="transferNote" type="text" placeholder="Optional internal note" />
+                      </div>
+                    </div>
+
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary" id="transferSubmitBtn">Submit Transfer</button>
+                      <button type="reset" class="btn btn-soft">Clear Form</button>
+                    </div>
+                  </form>
+                </section>
+
+                <section class="glass-panel panel" id="beneficiariesPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Manage beneficiaries</h3>
+                      <p class="panel-sub">Add new beneficiaries for automation of create/list/delete scenarios.</p>
+                    </div>
+                  </div>
+
+                  <div class="status" id="beneficiaryStatus" aria-live="polite"></div>
+
+                  <form id="beneficiaryForm" class="inline-form">
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="beneficiaryName">Beneficiary Name</label>
+                        <input id="beneficiaryName" type="text" placeholder="Full name" />
+                      </div>
+                      <div class="field">
+                        <label for="beneficiaryBank">Bank Name</label>
+                        <input id="beneficiaryBank" type="text" placeholder="Bank name" />
+                      </div>
+                      <div class="field">
+                        <label for="beneficiaryAccount">Account Number</label>
+                        <input id="beneficiaryAccount" type="text" placeholder="Account number" />
+                      </div>
+                    </div>
+                    <div class="grid-2">
+                      <div class="field">
+                        <label for="beneficiaryNickname">Nickname</label>
+                        <input id="beneficiaryNickname" type="text" placeholder="Personal label" />
+                      </div>
+                      <div class="field">
+                        <label for="beneficiaryEmail">Email</label>
+                        <input id="beneficiaryEmail" type="email" placeholder="optional@example.com" />
+                      </div>
+                    </div>
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-accent" id="addBeneficiaryBtn">Add Beneficiary</button>
+                      <button type="reset" class="btn btn-soft">Reset</button>
+                    </div>
+                  </form>
+
+                  <div style="margin-top:1.4rem; overflow:auto;">
+                    <table id="beneficiaryTable">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Bank</th>
+                          <th>Account</th>
+                          <th>Nickname</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="beneficiaryTableBody"></tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="glass-panel panel" id="paymentsPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Bill payments</h3>
+                      <p class="panel-sub">Pay utilities, internet, mobile, insurance, and custom billers.</p>
+                    </div>
+                  </div>
+
+                  <div class="status" id="paymentStatus" aria-live="polite"></div>
+
+                  <form id="billPaymentForm" class="inline-form">
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="billerCategory">Category</label>
+                        <select id="billerCategory">
+                          <option value="Electricity">Electricity</option>
+                          <option value="Water">Water</option>
+                          <option value="Internet">Internet</option>
+                          <option value="Mobile">Mobile</option>
+                          <option value="Insurance">Insurance</option>
+                          <option value="Custom">Custom</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="billerName">Biller Name</label>
+                        <input id="billerName" type="text" placeholder="Provider name" />
+                      </div>
+                      <div class="field">
+                        <label for="billAccountNumber">Billing Account Number</label>
+                        <input id="billAccountNumber" type="text" placeholder="Bill account number" />
+                      </div>
+                    </div>
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="billAmount">Amount</label>
+                        <input id="billAmount" type="number" min="1" step="0.01" placeholder="0.00" />
+                      </div>
+                      <div class="field">
+                        <label for="billPayFrom">Pay From</label>
+                        <select id="billPayFrom">
+                          <option value="checking">Checking - 0192837465</option>
+                          <option value="savings">Savings - 7782349012</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="billDate">Payment Date</label>
+                        <input id="billDate" type="date" />
+                      </div>
+                    </div>
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary" id="payBillBtn">Pay Bill</button>
+                      <button type="reset" class="btn btn-soft">Reset</button>
+                    </div>
+                  </form>
+                </section>
+
+                <section class="glass-panel panel" id="transactionsPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Transactions</h3>
+                      <p class="panel-sub">Filterable transaction table with dynamic additions from transfers and bill payments.</p>
+                    </div>
+                    <button class="btn btn-soft" id="downloadTransactionsBtn" type="button">Download CSV</button>
+                  </div>
+
+                  <div class="grid-4" style="margin-bottom:1rem;">
+                    <div class="field">
+                      <label for="filterType">Type</label>
+                      <select id="filterType">
+                        <option value="all">All</option>
+                        <option value="credit">Credit</option>
+                        <option value="debit">Debit</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="filterStatus">Status</label>
+                      <select id="filterStatus">
+                        <option value="all">All</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="filterAccount">Account</label>
+                      <select id="filterAccount">
+                        <option value="all">All</option>
+                        <option value="checking">Checking</option>
+                        <option value="savings">Savings</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="searchTransactions">Search</label>
+                      <input id="searchTransactions" type="text" placeholder="Reference, merchant, payee..." />
+                    </div>
+                  </div>
+
+                  <div style="overflow:auto;">
+                    <table id="transactionsTable">
+                      <thead>
+                        <tr>
+                          <th>Date</th>
+                          <th>Description</th>
+                          <th>Account</th>
+                          <th>Type</th>
+                          <th>Status</th>
+                          <th>Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="glass-panel panel" id="cardsPanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Cards & controls</h3>
+                      <p class="panel-sub">Toggle card status and update PIN placeholder flow for automation practice.</p>
+                    </div>
+                  </div>
+
+                  <div class="status" id="cardStatus" aria-live="polite"></div>
+
+                  <div class="grid-2">
+                    <div class="action-tile">
+                      <div>
+                        <span class="eyebrow">Debit card</span>
+                        <h4 style="font-size:2rem; margin-top:.6rem;">Signature Debit</h4>
+                        <p class="muted" style="margin-top:.6rem;">Card ending 7788 · Linked to Checking</p>
+                      </div>
+                      <div class="form-actions">
+                        <button class="btn btn-primary" id="toggleCardBtn" type="button">Freeze Card</button>
+                        <button class="btn btn-soft" id="changePinBtn" type="button">Generate New PIN</button>
+                      </div>
+                    </div>
+                    <div class="action-tile">
+                      <div>
+                        <span class="muted">Card state</span>
+                        <h4 style="font-size:2rem; margin-top:.45rem;" id="cardStateText">Active</h4>
+                        <p class="muted" id="cardStateDesc">Card is enabled for online and POS transactions.</p>
+                      </div>
+                      <span class="pill completed" id="cardStatePill">Active</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="glass-panel panel" id="profilePanel">
+                  <div class="panel-title">
+                    <div>
+                      <h3>Profile settings</h3>
+                      <p class="panel-sub">Edit personal details and notification preferences.</p>
+                    </div>
+                  </div>
+
+                  <div class="status" id="profileStatus" aria-live="polite"></div>
+
+                  <form id="profileForm" class="inline-form">
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="profileFirstName">First Name</label>
+                        <input id="profileFirstName" type="text" value="Olivia" />
+                      </div>
+                      <div class="field">
+                        <label for="profileLastName">Last Name</label>
+                        <input id="profileLastName" type="text" value="Carter" />
+                      </div>
+                      <div class="field">
+                        <label for="profileEmail">Email</label>
+                        <input id="profileEmail" type="email" value="olivia.carter@example.com" />
+                      </div>
+                    </div>
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="profilePhone">Phone</label>
+                        <input id="profilePhone" type="tel" value="+1 555 210 3098" />
+                      </div>
+                      <div class="field">
+                        <label for="profileAddress">Address</label>
+                        <input id="profileAddress" type="text" value="1458 Willow Avenue, New York, NY" />
+                      </div>
+                      <div class="field">
+                        <label for="profileLanguage">Preferred Language</label>
+                        <select id="profileLanguage">
+                          <option selected>English</option>
+                          <option>Spanish</option>
+                          <option>French</option>
+                          <option>German</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid-3">
+                      <label class="checkbox" for="emailAlerts">
+                        <input id="emailAlerts" type="checkbox" checked />
+                        Email alerts enabled
+                      </label>
+                      <label class="checkbox" for="smsAlerts">
+                        <input id="smsAlerts" type="checkbox" checked />
+                        SMS alerts enabled
+                      </label>
+                      <label class="checkbox" for="marketingConsent">
+                        <input id="marketingConsent" type="checkbox" />
+                        Marketing consent
+                      </label>
+                    </div>
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-accent" id="saveProfileBtn">Save Profile</button>
+                      <button type="reset" class="btn btn-soft">Reset</button>
+                    </div>
+                  </form>
+                </section>
+
+                <section class="glass-panel panel" id="supportPanel">
+                  <div class="panel-title" id="support">
+                    <div>
+                      <h3>Support center</h3>
+                      <p class="panel-sub">Open tickets, choose topics, and simulate customer support workflows.</p>
+                    </div>
+                  </div>
+
+                  <div class="status" id="supportStatus" aria-live="polite"></div>
+
+                  <form id="supportForm" class="inline-form">
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="ticketTopic">Topic</label>
+                        <select id="ticketTopic">
+                          <option>Card issue</option>
+                          <option>Transfer issue</option>
+                          <option>Payment dispute</option>
+                          <option>Login problem</option>
+                          <option>Profile update</option>
+                          <option>General inquiry</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ticketPriority">Priority</label>
+                        <select id="ticketPriority">
+                          <option>Low</option>
+                          <option selected>Medium</option>
+                          <option>High</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ticketSubject">Subject</label>
+                        <input id="ticketSubject" type="text" placeholder="Short issue summary" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="ticketMessage">Message</label>
+                      <textarea id="ticketMessage" placeholder="Describe the issue in detail"></textarea>
+                    </div>
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary" id="createTicketBtn">Create Ticket</button>
+                      <button type="reset" class="btn btn-soft">Reset</button>
+                    </div>
+                  </form>
+
+                  <div style="margin-top:1.4rem; overflow:auto;">
+                    <table id="ticketsTable">
+                      <thead>
+                        <tr>
+                          <th>Ticket ID</th>
+                          <th>Topic</th>
+                          <th>Priority</th>
+                          <th>Status</th>
+                          <th>Subject</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ticketsTableBody"></tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer reveal">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+
+            <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Bank<small>Built for QA automation tutorials</small></span>
+      </a> </div>
+      <div>
+            
+            <p class="muted" style="margin-top:1rem; max-width:62ch;">
+              This is a dummy frontend banking website for education and browser automation practice.
+              No real transactions are processed and no backend is connected.
+            </p>
+          </div>
+
+          <div class="legal">
+            <span>© 2026 Falcon Geeks Bank Demo</span>
+            <span>Dummy Sandbox</span>
+            <span>No Real Financial Data</span>
+            <span>Suitable for Selenium / Playwright / Cypress demos</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/bank.js" type="module"></script>
+   
+  </script>
+</body>
+</html>

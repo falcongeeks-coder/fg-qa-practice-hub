@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falcon Geeks QA Store — Practice Selenium Playwright E-commerce UI</title>
+  <meta name="description"
+    content="A production-style static e-commerce website for Selenium and Java tutorials, practice products, learning kits, and automation resources." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./css/fbEcom.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <div class="grid-noise"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div>Practice-ready UI for Selenium & Java automation testing scenarios.</div>
+        <div class="topbar-links">
+          <a href="#products">Today's Deals</a>
+          <a href="#categories">Categories</a>
+          <a href="#learning">Learning Kits</a>
+          <a href="#footer">Support</a>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="container navbar">
+        <a class="brand" href="../index.html">
+          <div class="brand">
+            <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo" width="40" height="40" />
+          </div>
+          <div class="brand-text">
+            <strong>Falcon Geeks Store</strong>
+            <span>Trust & Integrity</span>
+          </div>
+        </a>
+
+        <form class="search-wrap" role="search">
+          <div class="search-cat-dropdown" id="searchCatDropdown">
+            <button type="button" class="search-cat-btn" id="searchCatBtn" aria-haspopup="listbox"
+              aria-expanded="false" data-testid="search-category-btn">
+              <span id="searchCatLabel">All Categories</span>
+              <span class="search-cat-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="search-cat-menu" id="searchCatMenu" role="listbox" aria-label="Select a category"
+              data-testid="search-category-menu">
+              <li role="option" aria-selected="true" class="active" data-value="all"
+                data-testid="search-category-option-all">All Categories</li>
+              <!-- populated dynamically from live product categories by JS -->
+            </ul>
+          </div>
+          <input class="search-input" type="search" placeholder="Start typing to search..."
+            aria-label="Search products" data-testid="search-input" />
+          <button class="search-btn" type="submit" aria-label="Search" data-testid="search-submit-btn">
+            <span class="search-btn-icon" aria-hidden="true">🔍</span>
+            <span>Search</span>
+          </button>
+        </form>
+
+        <div class="nav-actions">
+          <button class="action-btn mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">
+            <span class="action-icon">☰</span>
+            <span class="label">Menu</span>
+          </button>
+          <a href="../index.html" class="action-btn" aria-label="Go to home page">
+            <span class="action-icon">🏠</span>
+            <span class="label">Home</span>
+          </a>
+          <div class="account-wrap">
+            <button class="action-btn" id="accountBtn" data-testid="account-btn">
+              <span class="action-icon">👤</span>
+              <span class="label" id="accountLabel">Account</span>
+            </button>
+            <div class="account-dropdown" id="accountDropdown" data-testid="account-dropdown">
+              <div class="account-dropdown-name" id="accountDropdownName"></div>
+              <div class="account-dropdown-email" id="accountDropdownEmail"></div>
+              <button type="button" class="account-dropdown-logout" id="logoutBtn" data-testid="logout-btn">Log Out</button>
+            </div>
+          </div>
+          <button class="action-btn" id="ordersOpenBtn" aria-label="Open orders dialog">
+            <span class="action-icon">📦</span>
+            <span class="label">Orders</span>
+          </button>
+          <button class="action-btn" id="wishlistOpenBtn" aria-label="Open wishlist" data-testid="wishlist-open-btn">
+            <span class="action-icon">♡</span>
+            <span class="label">Wishlist</span>
+            <strong id="wishlistCount">0</strong>
+          </button>
+          <button class="action-btn" id="cartOpenBtn">
+            <span class="action-icon">🛒</span>
+            <span class="label">Cart</span>
+            <strong id="cartCount">0</strong>
+          </button>
+        </div>
+      </div>
+
+      <nav class="subnav" aria-label="Primary">
+        <div class="container subnav-inner">
+          <a href="#hero">Home</a>
+          <a href="#categories">Shop by Topic</a>
+          <a href="#products">Best Sellers</a>
+          <a href="#learning">Why This Store</a>
+          <a href="#deals">Deals</a>
+          <a href="#footer">Contact</a>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="container">
+          <a href="#hero">Home</a>
+          <a href="#categories">Categories</a>
+          <a href="#products">Products</a>
+          <a href="#learning">Learning</a>
+          <a href="#deals">Deals</a>
+          <a href="#footer">Footer</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="container hero-grid">
+          <article class="hero-main reveal">
+            <div class="stagger">
+              <div class="hero-pill">Built for tutorials, demos & test automation practice</div>
+              <h1 class="hero-title">An end-to-end e-commerce UI for Selenium + Java learners.</h1>
+              <p class="hero-copy">
+                Practice searching, filtering, adding to cart, wishlisting, and checkout-style flows on a polished
+                static storefront inspired by modern marketplace experiences. Perfect for UI automation exercises using
+                Selenium WebDriver and Java.
+              </p>
+              <div class="hero-cta">
+                <a href="#products" class="btn btn-primary">Explore Products</a>
+                <a href="#learning" class="btn btn-secondary">See Test Scenarios</a>
+              </div>
+            </div>
+
+            <div class="hero-stats stagger">
+              <div class="stat">
+                <strong>40+</strong>
+                <span>UI elements to automate</span>
+              </div>
+              <div class="stat">
+                <strong>8</strong>
+                <span>Product categories</span>
+              </div>
+              <div class="stat">
+                <strong>100%</strong>
+                <span>Static HTML, CSS & JS</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hero-side reveal">
+            <div class="deal-badge">Featured bundle</div>
+            <div class="promo-visual" aria-hidden="true">
+              <div class="device-stack">
+                <div class="screen laptop"></div>
+                <div class="screen mobile"></div>
+              </div>
+            </div>
+            <div class="deal-copy">
+              <h3>Selenium Java Master Pack</h3>
+              <p>
+                Includes Java basics, Selenium WebDriver flows, TestNG patterns, page object design, and realistic
+                practice products for end-to-end automation.
+              </p>
+              <div class="price-row">
+                <div class="price">₹1,499 <small>₹2,999</small></div>
+                <button class="btn btn-primary add-to-cart" data-id="hero-pack" data-name="Selenium Java Master Pack"
+                  data-price="1499">Add to Cart</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="trust">
+        <div class="container">
+          <div class="trust-strip reveal">
+            <div class="trust-item">
+              <div class="trust-icon">✓</div>
+              <div>
+                <strong>Automation Friendly</strong>
+                <span>Search, sort, tabs, cart drawer, wishlist, and CTA flows ready for test scripts.</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">⚡</div>
+              <div>
+                <strong>Fast Static Setup</strong>
+                <span>No backend required. Run locally and begin Selenium practice immediately.</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">◎</div>
+              <div>
+                <strong>Responsive Pages</strong>
+                <span>Useful for viewport testing, mobile menu validation, and interaction assertions.</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">★</div>
+              <div>
+                <strong>Production-style UI</strong>
+                <span>Marketplace-inspired layout with premium visual hierarchy and realistic shopping patterns.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Shop by Topic</span>
+              <h2 class="section-title">Learn, test, and automate across realistic product categories.</h2>
+            </div>
+            <a href="#products" class="inline-link">Browse all products</a>
+          </div>
+
+          <!-- category tiles will be injected by JS (addNewCategories) -->
+          <div class="category-grid"></div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Best Sellers</span>
+              <h2 class="section-title">A marketplace-style product shelf for your Selenium practice.</h2>
+              <p class="section-copy">
+                Interact with filters, sorting options, wishlist buttons, and add-to-cart actions. These products are
+                designed for static front-end demos and UI test case creation.
+              </p>
+            </div>
+          </div>
+
+          <div class="filter-bar reveal">
+            <div class="filter-tabs" role="tablist" aria-label="Product filters">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <!-- dynamic category filter tabs will be appended by JS -->
+            </div>
+            <div class="sort-box">
+              <label for="sortSelect">Sort by</label>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="default">Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            <!-- Populated entirely by js/fgEcom.js from the shared product
+                 catalog (see CATEGORY_TAXONOMY / PRODUCT_CATALOG /
+                 LEARNING_KIT_PRODUCTS) — no hardcoded product cards here. -->
+          </div>
+        </div>
+      </section>
+
+      <section id="learning">
+        <div class="container feature-split">
+          <div class="feature-panel visual-side reveal">
+            <div class="floating-window code-window">
+              <div class="window-head"><span></span><span></span><span></span></div>
+              <div class="window-body">
+                <div class="code-lines">
+                  <i style="width:92%"></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-window chart-window">
+              <div class="window-head"><span></span><span></span><span></span></div>
+              <div class="window-body">
+                <div class="bars">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-window badge-window">
+              <div class="window-head"><span></span><span></span><span></span></div>
+              <div class="window-body">
+                <div class="medal">QA</div>
+                <strong>Practice Ready</strong>
+                <p style="margin:.45rem 0 0;color:var(--muted);line-height:1.6;font-size:.92rem;">Great for learning
+                  page interactions and automation design.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-panel content-side reveal">
+            <span class="eyebrow">Why this website works</span>
+            <h2 class="section-title">Designed like a real storefront, but tailored for Selenium and Java tutorial
+              practice.</h2>
+            <p class="section-copy">
+              If your goal is to create a production-looking static website similar in feel to large e-commerce
+              platforms, this design gives you realistic patterns without requiring backend complexity. It helps you
+              demonstrate frontend skill and build strong automation examples.
+            </p>
+
+            <div class="feature-points">
+              <div class="feature-point">
+                <div class="feature-num">01</div>
+                <div>
+                  <h3>Realistic e-commerce journey</h3>
+                  <p>Header search, category navigation, product listings, sorting, filtering, wishlisting, cart
+                    interactions, and promotional sections create a complete storefront experience.</p>
+                </div>
+              </div>
+
+              <div class="feature-point">
+                <div class="feature-num">02</div>
+                <div>
+                  <h3>Strong Selenium practice coverage</h3>
+                  <p>Use this page to automate clicks, text extraction, product filtering, cart count validation, drawer
+                    opening, responsive menu checks, and element state assertions.</p>
+                </div>
+              </div>
+
+              <div class="feature-point">
+                <div class="feature-num">03</div>
+                <div>
+                  <h3>Premium visual presentation</h3>
+                  <p>The layout avoids generic templates and uses bold typography, layered surfaces,
+                    marketplace-inspired density, and warm brand colors that match your requested theme.</p>
+                </div>
+              </div>
+
+              <div class="feature-point">
+                <div class="feature-num">04</div>
+                <div>
+                  <h3>Easy to extend</h3>
+                  <p>You can add separate product pages, login/signup screens, checkout pages, address forms, payment
+                    mockups, order history, and test data attributes later.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="deals">
+        <div class="container deal-strip">
+          <div class="deal-banner reveal">
+            <div>
+              <span class="eyebrow" style="color:#f6ddad">Limited Access</span>
+              <h3>Weekend deal on complete automation bundles.</h3>
+              <p>
+                Get mock end-to-end course packs combining Java, Selenium, framework concepts, and practice tasks. Great
+                for testing promotional labels and CTA paths.
+              </p>
+            </div>
+            <div class="ticker">
+              <span>Java kits</span>
+              <span>Selenium labs</span>
+              <span>Framework bundles</span>
+              <span>Interview books</span>
+            </div>
+          </div>
+
+          <div class="newsletter reveal">
+            <span class="eyebrow">Stay Updated</span>
+            <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,3rem)">Get new tutorial drops and practice
+              packs.</h2>
+            <p class="section-copy">
+              Subscribe to receive updates on Java tutorials, Selenium exercises, and new e-commerce UI modules you can
+              automate.
+            </p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" placeholder="Enter your email address" aria-label="Email address" required />
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkout-modal" id="checkoutFlow" aria-hidden="true" aria-labelledby="checkoutModalTitle"
+        role="dialog">
+        <div class="checkout-modal-panel">
+          <div class="order-dialog-header">
+            <div>
+              <p class="order-dialog-kicker">Checkout</p>
+              <h3 class="drawer-title" id="checkoutModalTitle">Checkout Process</h3>
+            </div>
+            <button class="close-btn" id="checkoutModalCloseBtn" aria-label="Close checkout"
+              data-testid="checkout-close-btn">✕</button>
+          </div>
+
+          <div class="order-dialog-body">
+            <div class="checkout-progress" id="checkoutProgress" data-testid="checkout-progress">
+              <div class="checkout-progress-step" data-progress-step="cartReview">
+                <span class="checkout-progress-dot">1</span><span>Cart</span>
+              </div>
+              <div class="checkout-progress-step" data-progress-step="payment">
+                <span class="checkout-progress-dot">2</span><span>Payment</span>
+              </div>
+              <div class="checkout-progress-step" data-progress-step="confirmation">
+                <span class="checkout-progress-dot">3</span><span>Confirm</span>
+              </div>
+              <div class="checkout-progress-step" data-progress-step="shipping">
+                <span class="checkout-progress-dot">4</span><span>Shipping</span>
+              </div>
+              <div class="checkout-progress-step" data-progress-step="orderManager">
+                <span class="checkout-progress-dot">5</span><span>Manage</span>
+              </div>
+            </div>
+
+            <div id="checkoutSteps">
+              <div class="step" data-step="cartReview">
+                <h3>1. Review Cart</h3>
+                <div id="checkoutCartItems"></div>
+                <div style="display:flex;gap:.8rem;flex-wrap:wrap;" class="flex-container">
+                  <button type="button" id="toPaymentBtn" disabled>Proceed to Payment</button>
+                  <button type="button" class="btn btn-secondary" data-home-link="products"
+                    style="color:black;border:1px solid rgba(74,57,51,.12);background:#F0A500">Continue Shopping</button>
+                </div>
+              </div>
+              <div class="step" data-step="payment" style="display:none;">
+                <h3>2. Payment Details</h3>
+                <form id="paymentForm">
+                  <label>Card Number:<br><input type="text" name="cardNumber" required pattern="\d{16}"
+                      placeholder="1234567890123456" maxlength="16"></label><br><br>
+                  <label>Expiry Date:<br><input type="month" name="expiry" required></label><br><br>
+                  <label>CVV:<br><input type="text" name="cvv" required pattern="\d{3}" maxlength="3"
+                      placeholder="123"></label><br><br>
+                  <div class="flex-container">
+                    <button type="submit">Pay Now</button>
+                    <button type="button" class="btn btn-secondary" data-home-link="products"
+                      style="color:black;border:1px solid rgba(74,57,51,.12);background:#F0A500">Back to Products</button>
+                  </div>
+                </form>
+              </div>
+              <div class="step" data-step="confirmation" style="display:none;">
+                <h3>3. Order Confirmation</h3>
+                <p>Thank you for your payment. Your order is ready for shipping details.</p>
+                <div style="display:flex;gap:.8rem;flex-wrap:wrap;" class="flex-container">
+                  <button type="button" id="toShippingBtn">Enter Shipping Details</button>
+                  <button type="button" class="btn btn-secondary" data-home-link="products"
+                    style="color:black;border:1px solid rgba(74,57,51,.12);background:#F0A500">Continue Shopping</button>
+                </div>
+              </div>
+              <div class="step" data-step="shipping" style="display:none;">
+                <h3>4. Shipping Details</h3>
+                <form id="shippingForm">
+                  <label>Full Name:<br><input type="text" name="fullName" required></label><br><br>
+                  <label>Address:<br><textarea name="address" required rows="3"></textarea></label><br><br>
+                  <label>City:<br><input type="text" name="city" required></label><br><br>
+                  <label>Postal Code:<br><input type="text" name="postalCode" required pattern="\d{5,6}"
+                      placeholder="123456"></label><br><br>
+                  <label>Phone Number:<br><input type="tel" name="phone" required pattern="\d{10}"
+                      placeholder="9876543210"></label><br><br>
+                  <div style="display:flex;gap:.8rem;flex-wrap:wrap;" class="flex-container">
+                    <button type="submit">Submit Shipping Info</button>
+                    <button type="button" class="btn btn-secondary" data-home-link="products"
+                      style="color:black;border:1px solid rgba(74,57,51,.12);background:#F0A500">Back to Products</button>
+                  </div>
+                </form>
+              </div>
+              <div class="step" data-step="orderManager" style="display:none;">
+                <h3>5. Manage Your Order</h3>
+                <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <label style="flex:1 1 220px;">
+                    Request Reason:<br>
+                    <select id="orderReasonSelect" onchange="selectedReason=this.value"
+                      style="width:100%;padding:12px;margin-top:5px;border:1px solid #ddd;border-radius:8px;">
+                      <option>Changed my mind</option>
+                      <option>Ordered by mistake</option>
+                      <option>Found a better price</option>
+                      <option>Need a refund</option>
+                      <option>Wrong product delivered</option>
+                      <option>Product quality issue</option>
+                    </select>
+                  </label>
+                </div>
+                <div id="orderSummary"></div>
+                <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem;">
+                  <button id="newOrderBtn" type="button">Start New Order</button>
+                  <button type="button" class="btn btn-secondary" data-home-link="products"
+                style="color:black;border:1px solid rgba(74,57,51,.12);background:#F0A500">Back to Products</button>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand" style="margin-bottom:1rem">
+              <div class="brand">
+                <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks Store Logo" width="48" height="48" />
+              </div>
+              <div class="brand-text">
+                <strong>Falcon Geeks Store</strong>
+                <span>Static e-commerce project UI</span>
+              </div>
+            </div>
+            <p>
+              This static website is crafted for learning, portfolio use, and Selenium + Java automation practice. It
+              visually resembles modern marketplace interfaces while remaining simple to run and customize using only
+              HTML, CSS, and JavaScript.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <div class="footer-links">
+              <a href="#products">Best Sellers</a>
+              <a href="#categories">Categories</a>
+              <a href="#deals">Deals</a>
+              <a href="#learning">Bundles</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Learning</h4>
+            <div class="footer-links">
+              <a href="../tutorials/selenium.html">Selenium Tutorials</a>
+              <a href="../tutorials/java.html">Java Tutorials</a>
+              <a href="../tutorials/playwright.html">Playwright Tutorials</a>
+              <a href="../tutorials/javascript.html">JavaScript Tutorials</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Support</h4>
+            <div class="footer-links">
+              <a href="#">Contact Us</a>
+              <a href="#">FAQ</a>
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms & Conditions</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Falcon Geeks</span>
+          <span> Built for QA automation practice</span>
+        </div>
+      </div>
+    </footer>
+
+    <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+      <div class="drawer-header">
+        <h3 class="drawer-title">Your Cart</h3>
+        <button class="close-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Your cart is empty. Add some products to test cart interactions.</div>
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+        <button class="btn btn-primary checkout-btn" type="button">Proceed to Checkout</button>
+      </div>
+    </aside>
+
+    <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist" data-testid="wishlist-drawer">
+      <div class="drawer-header">
+        <h3 class="drawer-title">Your Wishlist</h3>
+        <button class="close-btn" id="wishlistCloseBtn" aria-label="Close wishlist"
+          data-testid="wishlist-close-btn">✕</button>
+      </div>
+      <div class="cart-items" id="wishlistItems" data-testid="wishlist-items">
+        <div class="cart-empty">Your wishlist is empty. Tap the ♡ on any product to save it here.</div>
+      </div>
+      <div class="drawer-footer">
+        <button class="btn btn-primary checkout-btn" type="button" id="wishlistMoveAllBtn"
+          data-testid="wishlist-move-all-btn">Move All to Cart</button>
+      </div>
+    </aside>
+
+    <section class="order-dialog" id="ordersDialog" aria-hidden="true" aria-labelledby="ordersDialogTitle" role="dialog">
+      <div class="order-dialog-panel">
+        <div class="order-dialog-header">
+          <div>
+            <p class="order-dialog-kicker">Order Management</p>
+            <h3 class="drawer-title" id="ordersDialogTitle">Your Orders</h3>
+          </div>
+          <button class="close-btn" id="ordersDialogCloseBtn" aria-label="Close orders dialog">✕</button>
+        </div>
+        <div class="order-dialog-body">
+          <div class="order-dialog-toolbar">
+            <p class="order-dialog-copy">Open current and past orders, view status badges, and inspect full order details.</p>
+            <button type="button" class="btn btn-primary order-dialog-continue" data-home-link="products">Continue Shopping</button>
+          </div>
+          <div id="ordersDialogContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-details-modal" id="orderDetailsModal" aria-hidden="true" aria-labelledby="orderDetailsTitle" role="dialog">
+      <div class="order-details-panel">
+        <div class="order-details-header">
+          <div>
+            <p class="order-dialog-kicker">Order Details</p>
+            <h3 id="orderDetailsTitle" class="drawer-title">Order Snapshot</h3>
+          </div>
+          <button class="close-btn" id="orderDetailsCloseBtn" aria-label="Close order details">✕</button>
+        </div>
+        <div class="order-details-body" id="orderDetailsBody"></div>
+      </div>
+    </section>
+
+    <section class="auth-modal" id="authModal" aria-hidden="true" aria-labelledby="authModalTitle" role="dialog">
+      <div class="auth-panel">
+        <div class="order-dialog-header">
+          <div>
+            <p class="order-dialog-kicker">Welcome Back</p>
+            <h3 class="drawer-title" id="authModalTitle">Log In to Your Account</h3>
+          </div>
+          <button class="close-btn" id="authModalCloseBtn" aria-label="Close login dialog" data-testid="login-close-btn">✕</button>
+        </div>
+        <div class="order-dialog-body">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="login" data-testid="login-tab">Log In</button>
+            <button type="button" class="auth-tab" data-auth-tab="signup" data-testid="signup-tab">Sign Up</button>
+          </div>
+
+          <form id="loginForm" class="auth-form" data-auth-panel="login">
+            <label>Email Address<br>
+              <input type="email" name="email" id="loginEmail" required placeholder="you@example.com" data-testid="login-email-input">
+            </label>
+            <label>Password<br>
+              <input type="password" name="password" id="loginPassword" required minlength="4" placeholder="Enter your password" data-testid="login-password-input">
+            </label>
+            <label class="auth-remember">
+              <input type="checkbox" name="remember" id="loginRemember" data-testid="login-remember-checkbox">
+              <span>Remember me</span>
+            </label>
+            <p class="auth-error" id="loginError" data-testid="login-error" hidden></p>
+            <button type="submit" class="btn btn-primary auth-submit" data-testid="login-submit-btn">Log In</button>
+            <p class="auth-hint">Any email &amp; password (min 4 characters) will work — this is a mock login for UI automation practice.</p>
+          </form>
+
+          <form id="signupForm" class="auth-form" data-auth-panel="signup" style="display:none;">
+            <label>Full Name<br>
+              <input type="text" name="name" id="signupName" required placeholder="Your name" data-testid="signup-name-input">
+            </label>
+            <label>Email Address<br>
+              <input type="email" name="email" id="signupEmail" required placeholder="you@example.com" data-testid="signup-email-input">
+            </label>
+            <label>Password<br>
+              <input type="password" name="password" id="signupPassword" required minlength="4" placeholder="Create a password" data-testid="signup-password-input">
+            </label>
+            <button type="submit" class="btn btn-primary auth-submit" data-testid="signup-submit-btn">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast">Item added to cart</div>
+  </div>
+
+  <script src="./js/fgEcom.js"></script>
+</body>
+
+</html>

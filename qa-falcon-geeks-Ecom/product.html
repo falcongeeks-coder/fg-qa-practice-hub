@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Falcon Geeks Store</title>
+  <meta name="description"
+    content="Product detail page for the Falcon Geeks QA Store — view full product info, add to cart, and check out. Built for Selenium and Playwright practice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./css/fbEcom.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <div class="grid-noise"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+
+    <header>
+      <div class="container navbar">
+        <a class="brand" href="../index.html">
+          <div class="brand">
+            <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo" width="40" height="40" />
+          </div>
+          <div class="brand-text">
+            <strong>Falcon Geeks Store</strong>
+            <span>Trust & Integrity</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a href="./index.html#products" class="action-btn" id="backToStoreBtn" data-testid="back-to-store-btn">
+            <span class="action-icon">🛍️</span>
+            <span class="label">Back to Store</span>
+          </a>
+          <a href="./index.html" class="action-btn" id="pdAccountChip" data-testid="pd-account-chip">
+            <span class="action-icon">👤</span>
+            <span class="label" id="pdAccountLabel">Account</span>
+          </a>
+          <a href="./index.html?openCart=1" class="action-btn" id="pdCartLink" data-testid="pd-cart-link">
+            <span class="action-icon">🛒</span>
+            <span class="label">Cart</span>
+            <strong id="pdCartCount">0</strong>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="pd-shell">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span>/</span>
+            <a href="./index.html#products">Products</a>
+            <span>/</span>
+            <span id="pdBreadcrumbCurrent">Product</span>
+          </nav>
+
+          <div class="pd-grid reveal is-visible">
+            <div class="pd-media">
+              <span class="badge" id="pdBadge" style="display:none;"></span>
+              <img class="pd-image" id="pdImage" alt="" />
+            </div>
+
+            <div class="pd-info">
+              <span class="pd-category" id="pdCategory"></span>
+              <h1 id="pdName" data-testid="pd-product-name">Product</h1>
+              <div class="rating" id="pdRating"></div>
+
+              <div class="pd-price-row">
+                <div class="pd-price" id="pdPrice" data-testid="pd-product-price">₹0</div>
+              </div>
+
+              <p class="pd-desc" id="pdDesc">Loading product details…</p>
+
+              <div class="pd-qty-row">
+                <span>Quantity</span>
+                <div class="pd-qty">
+                  <button type="button" id="pdQtyMinus" aria-label="Decrease quantity" data-testid="pd-qty-minus">−</button>
+                  <input type="number" id="pdQtyInput" value="1" min="1" max="20" data-testid="pd-qty-input" />
+                  <button type="button" id="pdQtyPlus" aria-label="Increase quantity" data-testid="pd-qty-plus">+</button>
+                </div>
+              </div>
+
+              <div class="pd-actions">
+                <button type="button" class="btn btn-secondary" id="pdAddToCartBtn"
+                  style="color:black;border:1px solid rgba(74,57,51,.12);background:#F0A500"
+                  data-testid="pd-add-to-cart-btn">Add to Cart</button>
+                <button type="button" class="btn btn-primary" id="pdBuyNowBtn" data-testid="pd-buy-now-btn">Buy Now
+                  &amp; Checkout</button>
+              </div>
+
+              <p class="pd-login-note" id="pdLoginNote" style="display:none;">
+                You're browsing as a guest. <a href="./index.html?login=1" id="pdLoginLink"
+                  data-testid="pd-login-link">Log in</a> on the store to keep this order linked to your account.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© 2026 Falcon Geeks</span>
+          <span> Built for QA automation practice</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast">Item added to cart</div>
+  </div>
+
+  <script src="./js/productDetail.js"></script>
+</body>
+
+</html>

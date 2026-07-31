@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Store – Products</title>
+  <meta name="description" content="QA Store product listing page for Selenium and Playwright practice with realistic e-commerce UI." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-strong);
+    }
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.35rem;
+    }
+    .price-tag {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .product-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .product-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    .button-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    @media (max-width: 640px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">Falcon Geeks Store<small>Trust & Integrity</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html" class="active" aria-current="page">Products</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.5rem">
+      <div>
+        <h1 style="margin:0 0 0.25rem">Browse Products</h1>
+        <p style="color:var(--muted);margin:0">
+          Demo e-commerce site for automation practice. Use filters, search, and cart flows.
+        </p>
+      </div>
+      <div style="text-align:right">
+        <div style="color:var(--muted);font-size:0.85rem;margin-bottom:0.25rem">Demo Credentials</div>
+        <div style="font-family:monospace;font-size:0.95rem;font-weight:700">
+          <span style="color:var(--primary)">qauser</span> / <span style="color:var(--primary)">test123</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1.5rem">
+      <h2 style="margin:0 0 0.5rem">Search & Filters</h2>
+      <p style="color:var(--muted);margin:0 0 0.75rem">
+        Use the search box, category filter, price range, and sort options to practice various locator strategies.
+      </p>
+
+      <form class="catalog-toolbar" id="catalog-toolbar" style="margin-top:0.75rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem">
+        <div class="form-field">
+          <label for="product-search">Search Products</label>
+          <input id="product-search" type="search" placeholder="Search products" />
+        </div>
+        <div class="form-field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Home</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="price-filter">Max Price</label>
+          <select id="price-filter">
+            <option value="all">Any Price</option>
+            <option value="50">Under $50</option>
+            <option value="100">Under $100</option>
+            <option value="200">Under $200</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </form>
+
+      <div id="catalog-message" class="message-box" style="margin-top:0.75rem;margin-bottom:0">
+        Adjust filters to update product results.
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <article class="product-card" data-product-id="p1" data-category="electronics" data-name="Wireless Headphones" data-price="79.99" data-rating="4.5">
+        <div class="product-header">
+          <span class="card-kicker">Electronics</span>
+          <span class="price-tag">$79.99</span>
+        </div>
+        <h3>Wireless Headphones</h3>
+        <p>Noise-cancelling, 30-hour battery, and comfortable fit for long listening sessions.</p>
+        <div class="rating-row" style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-top:auto">
+          <span>★ 4.5 rating</span>
+          <span>120 reviews</span>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" data-add-to-cart>Add to Cart</button>
+          <a href="product.html?id=p1" class="btn btn-secondary">View</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-product-id="p2" data-category="fashion" data-name="Classic Sneakers" data-price="59.99" data-rating="4.3">
+        <div class="product-header">
+          <span class="card-kicker">Fashion</span>
+          <span class="price-tag">$59.99</span>
+        </div>
+        <h3>Classic Sneakers</h3>
+        <p>Versatile everyday sneakers with cushioned sole and breathable upper.</p>
+        <div class="rating-row" style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-top:auto">
+          <span>★ 4.3 rating</span>
+          <span>85 reviews</span>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" data-add-to-cart>Add to Cart</button>
+      <a href="product.html?id=p2" class="btn btn-secondary">View</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-product-id="p3" data-category="home" data-name="Smart Desk Lamp" data-price="44.99" data-rating="4.7">
+        <div class="product-header">
+          <span class="card-kicker">Home</span>
+          <span class="price-tag">$44.99</span>
+        </div>
+        <h3>Smart Desk Lamp</h3>
+        <p>Adjustable brightness, USB charging port, and modern minimalist design.</p>
+        <div class="rating-row" style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-top:auto">
+          <span>★ 4.7 rating</span>
+          <span>60 reviews</span>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" data-add-to-cart>Add to Cart</button>
+      <a href="product.html?id=p3" class="btn btn-secondary">View</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-product-id="p4" data-category="electronics" data-name="Bluetooth Speaker" data-price="39.99" data-rating="4.2">
+        <div class="product-header">
+          <span class="card-kicker">Electronics</span>
+          <span class="price-tag">$39.99</span>
+        </div>
+        <h3>Bluetooth Speaker</h3>
+        <p>Portable speaker with rich bass, 12-hour battery, and water-resistant build.</p>
+        <div class="rating-row" style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-top:auto">
+          <span>★ 4.2 rating</span>
+          <span>95 reviews</span>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" data-add-to-cart>Add to Cart</button>
+          <a href="product.html?id=p4" class="btn btn-secondary">View</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-product-id="p5" data-category="fashion" data-name="Denim Jacket" data-price="89.99" data-rating="4.6">
+        <div class="product-header">
+          <span class="card-kicker">Fashion</span>
+          <span class="price-tag">$89.99</span>
+        </div>
+        <h3>Denim Jacket</h3>
+        <p>Classic denim jacket with modern fit, perfect for layering in any season.</p>
+        <div class="rating-row" style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-top:auto">
+          <span>★ 4.6 rating</span>
+          <span>110 reviews</span>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" data-add-to-cart>Add to Cart</button>
+       <a href="product.html?id=p5" class="btn btn-secondary">View</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-product-id="p6" data-category="home" data-name="Coffee Maker" data-price="69.99" data-rating="4.4">
+        <div class="product-header">
+          <span class="card-kicker">Home</span>
+          <span class="price-tag">$69.99</span>
+        </div>
+        <h3>Coffee Maker</h3>
+        <p>Programmable coffee maker with thermal carafe and auto-shutoff feature.</p>
+        <div class="rating-row" style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.9rem;margin-top:auto">
+          <span>★ 4.4 rating</span>
+          <span>75 reviews</span>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" data-add-to-cart>Add to Cart</button>
+         <a href="product.html?id=p6" class="btn btn-secondary">View</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="app-header" style="position:static;border-top:1px solid var(--border);border-bottom:none">
+    <div class="header-inner">
+      <p style="color:var(--muted);font-size:0.9rem;margin:0">
+        © 2026 QA Store – Demo E-commerce Site for Automation Practice
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/ecommerce.js" defer></script>
+</body>
+</html>

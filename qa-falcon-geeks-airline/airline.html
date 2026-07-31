@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QA Falcon Geeks — Airline Demo Site</title>
+  <meta name="description" content="Static airline demo website with booking mock flow, timetable, and destinations." />
+<meta name="keywords" content="QA, Falcon Geeks, Airline, Demo, Static Site, Booking, Timetable, Destinations, selenium, playwright, demo sites, QA practice sites" />
+<meta name="author" content="Falcon Geeks" />
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amethysta&family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&family=Stack+Sans+Headline:wght@200..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/main.css" />
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+         <a class="brand" href="../index.html">
+          <div class="brand">
+            <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo" width="40" height="40" />
+            <div class="brand-text">
+            <strong>Falcon Geeks Airlines</strong>
+            <span>Trust & Integrity</span>
+          </div>
+          </div>
+          
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+          <a href="#book" aria-current="page">Book</a>
+          <a href="#destinations">Destinations</a>
+          <a href="#timetable">Timetable</a>
+          <a href="#loyalty">Loyalty</a>
+        </nav>
+
+        <div class="actions">
+          <div class="chip" title="Demo operational status">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Ops: <b>On time</b></span>
+          </div>
+
+          <button class="btn btn-ghost menuBtn" id="openMenu" aria-haspopup="dialog" aria-controls="mobileDrawer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Menu
+          </button>
+
+          <button class="btn btn-ghost" id="openAccount" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 20c1.4-4.2 4.6-6.5 8-6.5s6.6 2.3 8 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="accountLabel">Sign in</span>
+          </button>
+
+          <button class="btn btn-primary" id="openManage" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18h16M6 16V8a6 6 0 0 1 12 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 20a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Manage
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <div class="panel">
+      <div class="panelHead">
+        <h2>Navigate</h2>
+        <button class="closeX" id="closeMenu" aria-label="Close menu">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawerNav" aria-label="Mobile navigation">
+        <a href="#book">Book</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#loyalty">Loyalty</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero" id="book">
+        <div class="heroGrid">
+          <div class="reveal stagger" data-reveal>
+            <div class="kicker"><span class="bar" aria-hidden="true"></span> Modern routes. Warm paper UI.</div>
+            <h1>Book brighter flights—built for speed, not noise.</h1>
+            <p class="lede">
+              Falcon Geeks Airline is a static airline demo that feels like a real product: quick search, clean timetable,
+              and a checkout-style summary—powered only by HTML, CSS, and JavaScript.
+            </p>
+
+            <div class="heroBadges" aria-label="Highlights">
+              <div class="badge">
+                <span class="pill" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M12 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                Smart fare estimate
+              </div>
+              <div class="badge">
+                <span class="pill" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 12l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Accessible by default
+              </div>
+              <div class="badge">
+                <span class="pill" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M7 7l2.5 2.5M14.5 14.5L17 17M17 7l-2.5 2.5M9.5 14.5L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                Motion on scroll
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel reveal" data-reveal aria-label="Booking panel">
+            <div class="panelHead">
+              <h2>Flight search</h2>
+              <div class="seg" role="group" aria-label="Trip type">
+                <button type="button" class="tripBtn" data-trip="oneway" aria-pressed="true">One-way</button>
+                <button type="button" class="tripBtn" data-trip="round" aria-pressed="false">Round</button>
+              </div>
+            </div>
+
+            <form class="booking" id="bookingForm">
+              <div class="fields">
+                <div class="field">
+                  <label for="from">
+                    From
+                    <span class="hint" id="fromHint">Popular: BLR, BOM</span>
+                  </label>
+                  <input id="from" name="from" list="airports" placeholder="City or code (e.g., BLR)" autocomplete="off" required />
+                </div>
+
+                <div class="field">
+                  <label for="to">
+                    To
+                    <span class="hint" id="toHint">Try: DXB, SIN</span>
+                  </label>
+                  <input id="to" name="to" list="airports" placeholder="City or code (e.g., DXB)" autocomplete="off" required />
+                </div>
+              </div>
+
+              <button class="swap" type="button" id="swapBtn" aria-label="Swap origin and destination">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 7h13l-3-3M17 17H4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <div class="row3">
+                <div class="field">
+                  <label for="depart">Depart <span class="hint">Flexible</span></label>
+                  <input id="depart" name="depart" type="date" required />
+                </div>
+
+                <div class="field" id="returnField">
+                  <label for="return">Return <span class="hint">Optional</span></label>
+                  <input id="return" name="return" type="date" />
+                </div>
+
+                <div class="field">
+                  <label for="pax">Passengers <span class="hint">1–6</span></label>
+                  <select id="pax" name="pax">
+                    <option value="1">1 passenger</option>
+                    <option value="2">2 passengers</option>
+                    <option value="3">3 passengers</option>
+                    <option value="4">4 passengers</option>
+                    <option value="5">5 passengers</option>
+                    <option value="6">6 passengers</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fields">
+                <div class="field">
+                  <label for="cabin">Cabin <span class="hint">Best value</span></label>
+                  <select id="cabin" name="cabin">
+                    <option value="economy" selected>Economy</option>
+                    <option value="premium">Premium Economy</option>
+                    <option value="business">Business</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="fare">Fare <span class="hint">Refund rules</span></label>
+                  <select id="fare" name="fare">
+                    <option value="lite" selected>Lite (carry-on)</option>
+                    <option value="flex">Flex (changes)</option>
+                    <option value="max">Max (refund)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ctaRow">
+                <div class="price" aria-live="polite">
+                  <div>
+                    <small>Estimated total</small>
+                    <div class="big" id="priceOut">₹ 8,950</div>
+                  </div>
+                  <small id="priceMeta">incl. taxes • demo</small>
+                </div>
+
+                <button class="btn btn-primary" type="submit" id="searchBtn">
+                  Search flights
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <datalist id="airports">
+                <!-- Options are generated at runtime in airline.js from baseRoutes -->
+              </datalist>
+            </form>
+          </aside>
+        </div>
+
+        <!-- Flight search results -->
+        <section id="searchResults" class="reveal" data-reveal style="margin-top: 24px; display:none;">
+          <h2>Available Flights</h2>
+          <div id="flightsList" style="display: grid; gap: 14px;"></div>
+        </section>
+      </section>
+
+      <section id="destinations" class="reveal" data-reveal>
+        <div class="sectionTitle">
+          <div>
+            <h2>Destinations with character.</h2>
+            <p>Three sample routes—drawn as inline SVG “maps” (no external images). Click one to prefill your search.</p>
+          </div>
+        </div>
+
+        <div class="destinations">
+          <article class="tile" data-route="BLR|DXB" role="button" tabindex="0" aria-label="Select route Bengaluru to Dubai">
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 900 420" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2323FF" stop-opacity=".22"/>
+                    <stop offset=".55" stop-color="#FFC60B" stop-opacity=".18"/>
+                    <stop offset="1" stop-color="#FF8B00" stop-opacity=".18"/>
+                  </linearGradient>
+                </defs>
+                <path d="M80 300 C220 140 420 120 580 210 C690 270 760 240 840 160" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M80 300 C220 140 420 120 580 210 C690 270 760 240 840 160" fill="none" stroke="#091413" stroke-opacity=".10" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="80" cy="300" r="9" fill="#2323FF" fill-opacity=".95"/>
+                <circle cx="840" cy="160" r="9" fill="#FF8B00" fill-opacity=".95"/>
+                <g fill="#091413" fill-opacity=".14">
+                  <circle cx="210" cy="250" r="3"/><circle cx="260" cy="210" r="3"/><circle cx="330" cy="180" r="3"/>
+                  <circle cx="520" cy="180" r="3"/><circle cx="650" cy="250" r="3"/><circle cx="740" cy="220" r="3"/>
+                </g>
+              </svg>
+            </div>
+            <div class="content">
+              <div>
+                <h3>Bengaluru → Dubai</h3>
+                <div class="metaLine">
+                  <span class="tag"><i aria-hidden="true"></i> 3h 55m</span>
+                  <span class="tag"><i aria-hidden="true"></i> Evening banks</span>
+                  <span class="tag"><i aria-hidden="true"></i> Wide-body</span>
+                </div>
+              </div>
+              <div class="metaLine" style="justify-content: space-between;">
+                <span style="font-weight:900; letter-spacing:.14em; text-transform:uppercase; font-size:12px;">
+                  From ₹ 8,950
+                </span>
+                <span style="color: color-mix(in oklab, var(--ink) 72%, var(--paper) 28%); font-weight:800;">
+                  Tap to use this route
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <div class="grid2">
+            <article class="tile mini" data-route="DEL|SIN" role="button" tabindex="0" aria-label="Select route New Delhi to Singapore">
+              <div class="art" aria-hidden="true">
+                <svg viewBox="0 0 900 420" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stop-color="#FFF224" stop-opacity=".24"/>
+                      <stop offset=".5" stop-color="#2323FF" stop-opacity=".18"/>
+                      <stop offset="1" stop-color="#FFBD24" stop-opacity=".22"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M120 120 C240 250 400 300 520 250 C650 190 720 160 820 320" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M120 120 C240 250 400 300 520 250 C650 190 720 160 820 320" fill="none" stroke="#091413" stroke-opacity=".10" stroke-width="10" stroke-linecap="round"/>
+                  <circle cx="120" cy="120" r="9" fill="#2323FF" fill-opacity=".95"/>
+                  <circle cx="820" cy="320" r="9" fill="#FFC60B" fill-opacity=".95"/>
+                </svg>
+              </div>
+              <div class="content">
+                <div>
+                  <h3>New Delhi → Singapore</h3>
+                  <div class="metaLine">
+                    <span class="tag"><i aria-hidden="true"></i> 5h 35m</span>
+                    <span class="tag"><i aria-hidden="true"></i> Red-eye</span>
+                  </div>
+                </div>
+                <div class="metaLine" style="justify-content: space-between;">
+                  <span style="font-weight:900; letter-spacing:.14em; text-transform:uppercase; font-size:12px;">
+                    From ₹ 13,420
+                  </span>
+                  <span style="font-weight:800;">Prefill</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="tile mini" data-route="BOM|DOH" role="button" tabindex="0" aria-label="Select route Mumbai to Doha">
+              <div class="art" aria-hidden="true">
+                <svg viewBox="0 0 900 420" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#FF8B00" stop-opacity=".22"/>
+                      <stop offset=".55" stop-color="#FFF224" stop-opacity=".16"/>
+                      <stop offset="1" stop-color="#2323FF" stop-opacity=".18"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M140 310 C260 240 330 170 460 170 C610 170 710 240 820 120" fill="none" stroke="url(#g3)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M140 310 C260 240 330 170 460 170 C610 170 710 240 820 120" fill="none" stroke="#091413" stroke-opacity=".10" stroke-width="10" stroke-linecap="round"/>
+                  <circle cx="140" cy="310" r="9" fill="#FF8B00" fill-opacity=".95"/>
+                  <circle cx="820" cy="120" r="9" fill="#2323FF" fill-opacity=".95"/>
+                </svg>
+              </div>
+              <div class="content">
+                <div>
+                  <h3>Mumbai → Doha</h3>
+                  <div class="metaLine">
+                    <span class="tag"><i aria-hidden="true"></i> 3h 25m</span>
+                    <span class="tag"><i aria-hidden="true"></i> Quick hop</span>
+                  </div>
+                </div>
+                <div class="metaLine" style="justify-content: space-between;">
+                  <span style="font-weight:900; letter-spacing:.14em; text-transform:uppercase; font-size:12px;">
+                    From ₹ 10,110
+                  </span>
+                  <span style="font-weight:800;">Prefill</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="timetable" class="reveal" data-reveal>
+        <div class="sectionTitle">
+          <div>
+            <h2>Today’s timetable (demo).</h2>
+            <p>Search by city/code. Status is mocked and updates when you “search flights”.</p>
+          </div>
+        </div>
+
+        <div class="tableWrap">
+          <div class="tableTop">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <span class="tag" style="background: color-mix(in oklab, var(--lemon) 30%, white 70%);">
+                <i style="background: var(--cobalt);" aria-hidden="true"></i>
+                Hub: BLR
+              </span>
+              <span class="tag">
+                <i style="background: var(--amber);" aria-hidden="true"></i>
+                Gates: A1–A12
+              </span>
+            </div>
+
+            <div class="filters">
+              <div class="smallInput" role="search">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="tableSearch" type="search" placeholder="Search BLR, DXB, Delhi…" aria-label="Search timetable" />
+              </div>
+              <button class="btn btn-ghost" id="resetTable" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div style="overflow:auto;">
+            <table aria-label="Flight timetable">
+              <thead>
+                <tr>
+                  <th>Flight</th>
+                  <th>Route</th>
+                  <th>Time</th>
+                  <th>Aircraft</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="timetableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="tablePagination" id="timetablePagination" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="loyalty" class="reveal" data-reveal>
+        <div class="loyalty">
+          <div class="loyaltyInner">
+            <div>
+              <h3>Join Cobalt Miles—earn on every hop.</h3>
+              <p>
+                This is a demo loyalty strip with high-contrast “ink” styling and warm accents.
+                In a real build, this section could connect to profile, wallet, and saved travelers.
+              </p>
+            </div>
+            <div class="loyActions">
+              <button class="btn btn-light" id="openMiles" type="button">See perks</button>
+              <a class="btn btn-outlineLight" href="#book">Book now</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="foot">
+          <div class="fine">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+             
+              <div>
+                <a class="brand" href="../index.html">
+          <div class="brand">
+            <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo" width="40" height="40" />
+            <div class="brand-text">
+            <strong>Falcon Geeks Airlines</strong>
+            <span>Trust & Integrity</span>
+          </div>
+          </div>
+          
+        </a>
+              </div>
+            </div>
+            <div>
+              <small style="color: color-mix(in oklab, var(--ink) 72%, var(--paper) 28%);">
+                © 2026 Falcon Geeks. All rights reserved. This is a static demo site for UI/UX practice and does not represent a real airline.
+              </small>
+            </div>
+          </div>
+
+          <div class="legal" aria-label="Footer links">
+            <a href="#timetable">Timetable</a>
+            <a href="#destinations">Routes</a>
+            <a href="#book">Search</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Manage Modal -->
+  <dialog id="manageDialog" aria-labelledby="manageTitle">
+    <div class="modalHead">
+      <div>
+        <h3 id="manageTitle">Trip summary (mock)</h3>
+        <p id="manageSub">Fill the form and hit “Search flights” to generate a realistic summary.</p>
+      </div>
+      <button class="closeX" id="closeManage" aria-label="Close dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modalBody">
+      <div class="summary" id="summaryGrid" aria-live="polite">
+        <!-- injected -->
+      </div>
+
+      <div class="sumBox" style="border-left: 6px solid var(--cobalt);">
+        <div class="k">Demo disclaimer</div>
+        <div class="v" style="font-weight:750; color: color-mix(in oklab, var(--ink) 74%, var(--paper) 26%);">
+          Prices, availability, and statuses are simulated for UI demonstration only.
+        </div>
+      </div>
+    </div>
+
+    <div class="modalFoot">
+      <div class="note">Tip: click any destination tile to prefill route.</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost" id="randomize" type="button">Randomize</button>
+        <button class="btn btn-primary" id="confirm" type="button">Looks good</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Miles Modal (simple) -->
+  <dialog id="milesDialog" aria-labelledby="milesTitle">
+    <div class="modalHead">
+      <div>
+        <h3 id="milesTitle">Falcon Geeks Miles perks</h3>
+        <p>Small, tasteful perks list—kept minimal for a static demo.</p>
+      </div>
+      <button class="closeX" id="closeMiles" aria-label="Close dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modalBody">
+      <div class="summary">
+        <div class="sumBox">
+          <div class="k">Priority</div>
+          <div class="v">Boarding lanes + seat alerts</div>
+        </div>
+        <div class="sumBox">
+          <div class="k">Earnings</div>
+          <div class="v">Up to 6x miles on Flex/Max</div>
+        </div>
+        <div class="sumBox">
+          <div class="k">Comfort</div>
+          <div class="v">Lounge day-pass discounts</div>
+        </div>
+        <div class="sumBox">
+          <div class="k">Support</div>
+          <div class="v">Faster rebooking in disruptions</div>
+        </div>
+      </div>
+    </div>
+    <div class="modalFoot">
+      <div class="note">Static demo—no account required.</div>
+      <button class="btn btn-primary" id="closeMiles2" type="button">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Seat Selection Modal -->
+  <dialog id="seatDialog" aria-labelledby="seatTitle">
+    <div class="modalHead">
+      <h3 id="seatTitle">Select Your Seats</h3>
+      <button class="closeX" id="closeSeat" aria-label="Close seat selection">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modalBody" id="seatMapContainer" style="display: grid; gap: 12px;">
+      <!-- Seat map will be rendered here -->
+    </div>
+    <div class="modalFoot">
+      <button class="btn btn-primary" id="confirmSeats">Confirm Seats</button>
+    </div>
+  </dialog>
+
+  <!-- Passenger Details Modal -->
+  <dialog id="passengerDialog" aria-labelledby="passengerTitle">
+    <div class="modalHead">
+      <h3 id="passengerTitle">Passenger Details</h3>
+      <button class="closeX" id="closePassenger" aria-label="Close passenger details">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <form id="passengerForm" class="modalBody" style="display: grid; gap: 12px;">
+      <div id="passengerList"></div>
+      <button type="button" class="btn btn-ghost" id="addPassenger">Add Passenger</button>
+    </form>
+    <div class="modalFoot">
+      <button class="btn btn-primary" id="confirmPassengers">Continue</button>
+    </div>
+  </dialog>
+
+  <!-- Checkout Modal -->
+  <dialog id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <div class="modalHead">
+      <h3 id="checkoutTitle">Checkout</h3>
+      <button class="closeX" id="closeCheckout" aria-label="Close checkout">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <form id="checkoutForm" class="modalBody" style="display: grid; gap: 12px;">
+      <label>
+        Cardholder Name
+        <input type="text" name="cardName" required placeholder="Name on card" />
+      </label>
+      <label>
+        Card Number
+        <input type="text" name="cardNumber" required placeholder="1234 5678 9012 3456" inputmode="numeric" pattern="[\d ]{16,19}" maxlength="19" />
+      </label>
+      <label>
+        Expiry Date
+        <input type="month" name="expiry" required/>
+      </label>
+      <label>
+        CVV
+        <input type="text" name="cvv" required pattern="\d{3}" maxlength="3" />
+      </label>
+    </form>
+    <div class="modalFoot">
+      <button class="btn btn-primary" type="submit" form="checkoutForm">Pay Now</button>
+    </div>
+  </dialog>
+
+  <!-- Booking Manager Modal -->
+  <dialog id="bookingManagerDialog" aria-labelledby="bookingManagerTitle">
+    <div class="modalHead">
+      <div>
+        <h3 id="bookingManagerTitle">Manage booking</h3>
+        <p id="bookingManagerSub">Search by PNR or email, view details, print, or cancel a trip.</p>
+      </div>
+      <button class="closeX" id="closeBookingManager" aria-label="Close booking manager">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modalBody" style="padding-bottom: 0;">
+      <div class="tableTop" style="border-radius: var(--radius-lg); border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);">
+        <div class="smallInput" role="search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="bookingSearch" type="search" placeholder="Search PNR or email…" aria-label="Search bookings" />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;">
+          <input type="checkbox" id="showAllBookings" />
+          Show all (demo)
+        </label>
+      </div>
+    </div>
+    <div class="modalBody" id="bookingList" style="display: grid; gap: 12px;">
+      <!-- Bookings will be listed here -->
+    </div>
+    <div class="modalFoot">
+      <div class="note" id="bookingCount"></div>
+      <button class="btn btn-primary" id="closeBookingManagerBtn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Account Modal -->
+  <dialog id="accountDialog" aria-labelledby="accountTitle">
+    <div class="modalHead">
+      <div>
+        <h3 id="accountTitle">Your account</h3>
+        <p id="accountSub">Sign in or create a free demo account to track your bookings.</p>
+      </div>
+      <button class="closeX" id="closeAccount" aria-label="Close account dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modalBody" id="accountLoggedOut">
+      <div class="seg" role="group" aria-label="Account tabs">
+        <button type="button" class="tripBtn" data-tab="login" aria-pressed="true">Sign in</button>
+        <button type="button" class="tripBtn" data-tab="register" aria-pressed="false">Register</button>
+      </div>
+
+      <form id="loginForm" class="acctForm">
+        <label>Email
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required minlength="6" placeholder="••••••••" />
+        </label>
+        <div class="acctError" id="loginError" role="alert"></div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+
+      <form id="registerForm" class="acctForm" style="display:none;">
+        <label>Full name
+          <input type="text" name="name" required placeholder="Jane Doe" />
+        </label>
+        <label>Email
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <div class="acctError" id="registerError" role="alert"></div>
+        <button class="btn btn-primary" type="submit">Create account</button>
+      </form>
+
+      <div class="note" style="margin-top:6px;">Demo only — accounts are stored in this browser, not on a real server.</div>
+    </div>
+
+    <div class="modalBody" id="accountLoggedIn" style="display:none;">
+      <div class="summary">
+        <div class="sumBox">
+          <div class="k">Name</div>
+          <div class="v" id="acctName">—</div>
+        </div>
+        <div class="sumBox">
+          <div class="k">Email</div>
+          <div class="v" id="acctEmail">—</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:4px;">
+        <div class="note">Signed in on this device (demo).</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="acctMyBookings" type="button">My bookings</button>
+          <button class="btn btn-primary" id="acctLogout" type="button">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  
+  <script  src="./js/airline.js" type="module"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Components Lab – QA Automation Practice Hub</title>
+  <meta name="description" content="Practice Selenium and Playwright with alerts, dialogs, tables, dropdowns, drag and drop, and iframe content." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+              <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">QA Falcon Geeks<small>UI Components Lab</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="../banking/index.html">Banking</a>
+        <a href="../ecommerce/index.html">Store</a>
+        <a href="../travel/index.html">Travel</a>
+        <a href="locators.html">Locator Lab</a>
+        <a href="ui-components.html" class="active" aria-current="page">UI Lab</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <div class="page">
+    <h1>UI Components Lab</h1>
+    <p style="color:var(--muted);margin:0 0 1.25rem">
+      Practice alerts, confirm, prompt, custom modals, tables, dropdowns, drag and drop, and iframe content.
+    </p>
+
+    <div class="tutorial-layout">
+      <main class="tutorial-content">
+        <section class="main-panel demo-panel">
+          <h2>Alerts, Confirm, and Prompt</h2>
+          <p>Browser dialogs for basic alert handling practice.</p>
+          <div class="button-row" style="margin-top:0.75rem">
+            <button type="button" class="btn btn-secondary" id="ui-alert">Open Alert</button>
+            <button type="button" class="btn btn-secondary" id="ui-confirm">Open Confirm</button>
+            <button type="button" class="btn btn-secondary" id="ui-prompt">Open Prompt</button>
+          </div>
+          <div id="ui-alert-msg" class="message-box" style="margin-top:1rem">
+            Alert dialog result will appear here.
+          </div>
+        </section>
+
+        <section class="main-panel demo-panel">
+          <h2>Custom Modal Dialog</h2>
+          <p>Modal with overlay and close actions.</p>
+          <div class="button-row" style="margin-top:0.75rem">
+            <button type="button" class="btn btn-primary" id="open-modal">Open Modal</button>
+          </div>
+          <div id="modal-result" class="message-box" style="margin-top:1rem">
+            Modal actions will update this message.
+          </div>
+        </section>
+
+        <section class="main-panel demo-panel">
+          <h2>Static and Dynamic Tables</h2>
+          <p>Tables for assertion and row-level interaction practice.</p>
+          <div class="table-wrap" style="margin-top:0.75rem">
+            <table aria-label="Static table for UI practice">
+              <thead>
+                <tr><th>Feature</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Login</td><td>Stable</td></tr>
+                <tr><td>Signup</td><td>Stable</td></tr>
+                <tr><td>Search</td><td>Flaky</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="button-row" style="margin-top:0.75rem">
+            <button type="button" class="btn btn-secondary" id="add-table-row">Add Row</button>
+          </div>
+          <div id="table-result" class="message-box" style="margin-top:1rem">
+            Table actions will update this message.
+          </div>
+        </section>
+
+        <section class="main-panel demo-panel">
+          <h2>Dropdowns and Selects</h2>
+          <p>Single and multi-select dropdowns for selection practice.</p>
+          <div class="form-field" style="max-width:420px;margin-top:0.75rem;margin-bottom:0.75rem">
+            <label for="country-select">Country</label>
+            <select id="country-select">
+              <option value="">Select country</option>
+              <option>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Germany</option>
+            </select>
+          </div>
+          <div class="form-field" style="max-width:420px;margin-bottom:0.75rem">
+            <label for="browser-multi">Preferred Browsers</label>
+            <select id="browser-multi" multiple size="4">
+              <option>Chrome</option>
+              <option>Firefox</option>
+              <option>Edge</option>
+              <option>Safari</option>
+            </select>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-secondary" id="get-selections">Get Selections</button>
+          </div>
+          <div id="select-result" class="message-box" style="margin-top:1rem">
+            Selected values will appear here.
+          </div>
+        </section>
+
+        <section class="main-panel demo-panel">
+          <h2>Drag and Drop</h2>
+          <p>HTML5 drag and drop area for interaction practice.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0.75rem">
+            <div id="drag-source" class="drag-box" draggable="true" style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;min-height:140px;display:grid;place-items:center;font-weight:700">
+              Drag me
+            </div>
+            <div id="drag-target" class="drop-zone" style="background:var(--surface-2);border:1px dashed var(--border);border-radius:var(--radius);padding:1.25rem;min-height:140px;display:grid;place-items:center;color:var(--muted)">
+              Drop here
+            </div>
+          </div>
+          <div id="drag-result" class="message-box" style="margin-top:1rem">
+            Drag and drop result will appear here.
+          </div>
+        </section>
+
+        <section class="main-panel demo-panel">
+          <h2>Iframe Content</h2>
+          <p>Switch into iframe to interact with embedded content.</p>
+          <div style="margin-top:0.75rem">
+            <iframe id="ui-iframe" src="about:blank" title="Sample iframe" style="width:100%;height:180px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)"></iframe>
+          </div>
+          <div class="button-row" style="margin-top:0.75rem">
+            <button type="button" class="btn btn-secondary" id="load-iframe">Load iframe</button>
+            <button type="button" class="btn btn-secondary" id="click-iframe-btn">Click button in iframe</button>
+          </div>
+          <div id="iframe-result" class="message-box" style="margin-top:1rem">
+            Iframe interaction result will appear here.
+          </div>
+        </section>
+      </main>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Practice Areas</h2>
+        <div class="sidebar-links">
+          <a href="#alerts-confirm-and-prompt">Alerts, Confirm, Prompt</a>
+          <a href="#custom-modal-dialog">Custom Modal</a>
+          <a href="#static-and-dynamic-tables">Tables</a>
+          <a href="#dropdowns-and-selects">Dropdowns</a>
+          <a href="#drag-and-drop">Drag and Drop</a>
+          <a href="#iframe-content">Iframe</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>How to use this lab</h3>
+          <ol>
+            <li>Open this page in your browser.</li>
+            <li>Write Selenium or Playwright scripts for each section.</li>
+            <li>Verify UI behavior and messages using assertions.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Simple custom modal markup -->
+  <div id="ui-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);z-index:60;align-items:center;justify-content:center">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;max-width:420px;width:90%;padding:1.5rem;box-shadow:var(--shadow-strong)">
+      <h3 style="margin:0 0 0.5rem">Sample Modal</h3>
+      <p style="color:var(--muted);margin:0 0 1rem">This is a custom modal for automation practice.</p>
+      <div class="button-row">
+        <button type="button" class="btn btn-primary" id="modal-confirm">Confirm</button>
+        <button type="button" class="btn btn-secondary" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/ui-components.js" defer></script>
+</body>
+</html>

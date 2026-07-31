@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locator Lab – QA Automation Practice Hub</title>
+  <meta name="description" content="Practice Selenium and Playwright locators on a focused page with id, name, class, placeholder, text, data attributes, nested DOM, and repeated cards." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+    
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+   
+/* Dropdown Parent Wrapper */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Submenu Popup (Hidden by default) */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%; /* Positions directly below the parent link */
+  left: 0;
+  min-width: 160px;
+  background-color: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  padding: 0.5rem 0;
+  z-index: 1000;
+  border: 1px solid var(--surface-2);
+}
+
+/* Submenu items display vertically */
+.dropdown-menu a {
+  display: block;
+  padding: 0.6rem 1rem;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--surface-2);
+}
+
+/* Show submenu on hover of parent wrapper */
+.nav-dropdown:hover .dropdown-menu {
+  display: block;
+}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+            <a class="brand" href="../index.html" aria-label="Falcon Geeks">
+        <span class="brand-logo-wrap">
+          <img src="../assets/logo/FGlogoEmbelem.png" alt="Falcon Geeks logo with stylized F and G letters" class="brand-logo"
+            id="siteLogo" width="160" height="48" />
+        </span>
+        <span class="brand-name">QA Falcon Geeks<small>Locator Lab</small></span>
+      </a>
+     <nav class="main-nav">
+  <a href="../index.html">Home</a>
+
+  <!-- Banking Dropdown -->
+  <div class="nav-dropdown">
+    <a href="../qa-falcon-geeks-bank/index.html" class="dropdown-trigger">Banking Demo Sites ▾</a>
+    <div class="dropdown-menu">
+      <a href="../banking/index.html">Banking Site V1</a>
+      <a href="../qa-falcon-geeks-bank/index.html">Banking Site V2</a>
+    </div>
+  </div>
+
+   <div class="nav-dropdown">
+    <a href="../qa-falcon-geeks-Ecom/index.html" class="dropdown-trigger">eCom Demo Sites ▾</a>
+    <div class="dropdown-menu">
+      <a href="../ecommerce/index.html">eCom Site V1</a>
+      <a href="../qa-falcon-geeks-Ecom/index.html"">eCom Site V2</a>
+    </div>
+  </div>
+
+
+  <!-- Travel Dropdown -->
+  <div class="nav-dropdown">
+    <a href="../qa-falcon-geeks-Hotel/booking.html" class="dropdown-trigger">Travel Demo Sites ▾</a>
+    <div class="dropdown-menu">
+      <a href="../qa-falcon-geeks-Hotel/booking.html">Hotel Site</a>
+      <a href="../qa-falcon-geeks-airline/airline.html">Airline Site</a>
+    </div>
+  </div>
+
+  <a href="locators.html" class="active" aria-current="page">Locator Lab</a>
+  <a href="ui-components.html">UI Lab</a>
+</nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"> </button>
+    </div>
+  </header>
+
+  <div class="page">
+    <h1>Locator Lab</h1>
+    <p style="color:var(--muted);margin:0 0 1.25rem">
+      Practice different locator strategies on focused UI sections.
+    </p>
+
+    <div class="tutorial-layout">
+      <main class="tutorial-content">
+        <!-- Section 1: Basic Locators -->
+        <section class="main-panel demo-panel">
+          <h2>Basic Locators</h2>
+          <p>Use id, name, class, and placeholder to locate elements.</p>
+
+          <div class="form-field" style="max-width:420px;margin-bottom:0.75rem">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Enter your username" />
+          </div>
+          <div class="form-field" style="max-width:420px;margin-bottom:0.75rem">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter your password" />
+          </div>
+          <div class="form-field" style="max-width:420px;margin-bottom:0.75rem">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="john@example.com" />
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" id="login-btn">Login</button>
+          </div>
+          <div id="login-msg" class="message-box" style="margin-top:1rem">
+            Login message will appear here.
+          </div>
+        </section>
+
+        <!-- Section 2: Link and Button Text -->
+        <section class="main-panel demo-panel">
+          <h2>Link and Button Text</h2>
+          <p>Locate by visible text content and link text.</p>
+          <div class="button-row">
+            <a href="#" id="forgot-link">Forgot Password?</a>
+            <button type="button" class="btn btn-secondary" id="signup-btn">Sign Up</button>
+            <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+          </div>
+          <div id="link-msg" class="message-box" style="margin-top:1rem">
+            Link or button click status will appear here.
+          </div>
+        </section>
+
+        <!-- Section 3: Repeated Cards -->
+        <section class="main-panel demo-panel">
+          <h2>Repeated Cards</h2>
+          <p>Use data attributes or nth selection for repeated cards.</p>
+          <div class="product-grid" style="margin-top:0.75rem">
+            <article class="product-card" data-user-card="1">
+              <h3>John Doe</h3>
+              <p>Software Engineer, QA Focus</p>
+              <div class="button-row">
+                <button type="button" class="btn btn-primary" data-edit-user>Edit</button>
+                <button type="button" class="btn btn-secondary" data-delete-user>Delete</button>
+              </div>
+            </article>
+            <article class="product-card" data-user-card="2">
+              <h3>Jane Smith</h3>
+              <p>Product Manager, Automation Tools</p>
+              <div class="button-row">
+                <button type="button" class="btn btn-primary" data-edit-user>Edit</button>
+                <button type="button" class="btn btn-secondary" data-delete-user>Delete</button>
+              </div>
+            </article>
+            <article class="product-card" data-user-card="3">
+              <h3>Raj Patel</h3>
+              <p>SDET, Performance Testing</p>
+              <div class="button-row">
+                <button type="button" class="btn btn-primary" data-edit-user>Edit</button>
+                <button type="button" class="btn btn-secondary" data-delete-user>Delete</button>
+              </div>
+            </article>
+          </div>
+          <div id="user-msg" class="message-box" style="margin-top:1rem">
+            User card actions will update this message.
+          </div>
+        </section>
+
+        <!-- Section 4: Dynamic Table Rows -->
+        <section class="main-panel demo-panel">
+          <h2>Dynamic Table Rows</h2>
+          <p>Locate rows by text, status, or data attributes.</p>
+          <div class="table-wrap" style="margin-top:0.75rem">
+            <table aria-label="Dynamic table for locator practice">
+              <thead>
+                <tr><th>Order ID</th><th>Customer</th><th>Status</th></tr>
+              </thead>
+              <tbody id="dynamic-table-body">
+                <tr data-order-row="1"><td>ORD-001</td><td>Alice</td><td class="status-cell">Completed</td></tr>
+                <tr data-order-row="2"><td>ORD-002</td><td>Bob</td><td class="status-cell">Pending</td></tr>
+                <tr data-order-row="3"><td>ORD-003</td><td>Charlie</td><td class="status-cell">Cancelled</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="button-row" style="margin-top:0.75rem">
+            <button type="button" class="btn btn-secondary" id="add-order-row">Add Row</button>
+          </div>
+          <div id="table-msg" class="message-box" style="margin-top:1rem">
+            Table row actions will update this message.
+          </div>
+        </section>
+
+        <!-- Section 5: Delayed Elements -->
+        <section class="main-panel demo-panel">
+          <h2>Delayed Elements</h2>
+          <p>Practice explicit waits for elements that appear after a delay.</p>
+          <div class="button-row" style="margin-top:0.75rem">
+            <button type="button" class="btn btn-secondary" id="load-delayed">Load Delayed Content</button>
+          </div>
+          <div id="delayed-content" class="message-box" style="margin-top:1rem">
+            Delayed content will appear here.
+          </div>
+        </section>
+      </main>
+
+      <aside class="cart-panel">
+        <h2 style="margin:0 0 0.75rem">Practice Tasks</h2>
+        <div class="sidebar-links">
+          <a href="#basic-locators">Basic Locators</a>
+          <a href="#link-and-button-text">Link and Button Text</a>
+          <a href="#repeated-cards">Repeated Cards</a>
+          <a href="#dynamic-table-rows">Dynamic Table Rows</a>
+          <a href="#delayed-elements">Delayed Elements</a>
+        </div>
+        <div class="sidebar-note">
+          <h3>How to use this lab</h3>
+          <ol>
+            <li>Open this page in your browser.</li>
+            <li>Write Selenium or Playwright scripts to locate elements.</li>
+            <li>Verify text, attributes, and actions using assertions.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/locators.js" defer></script>
+</body>
+</html>
