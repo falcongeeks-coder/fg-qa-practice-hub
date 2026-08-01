@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falcongeeks-coder.github.io/fg-qa-practice-hub/sitemap.xml
